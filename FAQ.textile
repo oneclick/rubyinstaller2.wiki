@@ -7,18 +7,16 @@ h4. <a name="wiki-silent_install">Q:</a> How do I perform a silent install with 
 
 *A:* The RubyInstaller currently uses "Inno Setup":http://www.jrsoftware.org/isinfo.php which allows two levels of silent installation (__silent__ with just an install progress window, or __very silent__ without even an install progress window) to be selected using either the *__/silent__* or *__/verysilent__* command line options.
 
-When performing silent installations, you often want to specify where to install the Ruby environment and which operations should be done.
-
-While the "Inno Setup Help":http://www.jrsoftware.org/ishelp/index.php?topic=setupcmdline provides the details, an example shows how easy it is:
+When performing silent installations, you often want to specify where to install the Ruby environment and which operations should be done. The "Inno Setup Help":http://www.jrsoftware.org/ishelp/index.php?topic=setupcmdline provides the details of the possible command line options. The *__/tasks__* parameter can control additional actions of the installer:
 
 @modpath@ : Update your PATH environment variable to use the newly installed ruby. [default]
 @nomodpath@ : Don't update the PATH environment variable.
 @assocfiles@ : Associate .RB/.RBW files to the newly installed ruby. [default]
 @noassocfiles@ : Don't associate .RB/.RBW files.
-@ridkinstall@ : Run @ridk install@ subsequent to the installer. [default]
+@ridkinstall@ : Run @ridk install@ for MSYS2 installation subsequent to the installer. [default]
 @noridkinstall@ : Don't run @ridk install@.
 
-While the Inno Setup Help provides the details, an example shows how easy it is:
+An example shows how easy it is:
 
 bc.. # silent install to custom dir with default options
 c:\>rubyinstaller.exe /silent /dir="e:/my_test_ruby"
