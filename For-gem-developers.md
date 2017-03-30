@@ -25,3 +25,4 @@ gemspec.metadata['msys2_mingw_dependencies'] = 'libusb>=1.0.21'
 MSYS2 package dependencies are installed per `pacman` command, when a gem is about to be installed. The `extconf.rb` within a gem can access the newly installed MSYS2-MINGW libraries.
 If the package installation fails, the output of `pacman` is printed to the console, but the gem installation continues nevertheless.
 Insofar setting a MSYS2 dependency can make the installation easier, but will not brake the gem installation in case of changed MSYS2 packages.
+Installation of MSYS2(-MINGW) packages can be disabled per `gem install gemname.gem --ignore-dependencies` .
