@@ -6,7 +6,7 @@ h2. FAQs
 ***
 h4. <a name="wiki-rails">Q:</a> Are there any recommendations for working with rails?
 
-*A:* Until more binary gems are updated to ruby-2.4, it is often best to use @gem install mygem --platform ruby@ . Otherwise the gem installation often works but fails with a @LoadError: cannot load such file -- 2.4/mygem@ . For bundler-1.14+ use:
+*A:* Until more binary gems are updated to ruby-2.4, it is often best to use @gem install <mygem> --platform ruby@ . Otherwise the gem installation often works but fails with a @LoadError: cannot load such file -- 2.4/<mygem>@ . For bundler-1.14+ use:
 
 bc. bundler config force_ruby_platform true
 
