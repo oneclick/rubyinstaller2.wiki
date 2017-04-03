@@ -10,7 +10,12 @@ h4. <a name="wiki-rails">Q:</a> Are there any recommendations for working with r
 
 bc. bundler config force_ruby_platform true
 
-The Javascript to produce asset files currently doesn't work with JScript (Microsoft Windows Script Host). However a alternative Javascript interpreter can be used by adding this line to your Gemfile:
+For nokogiri and sqlite use:
+
+bc. ridk exec pacman -S mingw-w64-x86_64-sqlite3 mingw-w64-x86_64-libxslt     # or mingw-w64-i686-* for 32 bit ruby
+bundle config build.nokogiri --use-system-libraries
+
+The Javascript to produce asset files currently doesn't work with the default JScript (Microsoft Windows Script Host). However a alternative Javascript interpreter can be used by adding this line to your Gemfile:
 
 bc. gem "duktape"
 
