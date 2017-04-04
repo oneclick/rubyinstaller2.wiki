@@ -34,7 +34,7 @@ Installation of MSYS2(-MINGW) packages can be disabled per `gem install gemname.
 
 Simple rule: Use backslashs for escaping and forward slashs as filesystem path separator.
 
-Even if the "official" path separator on Windows is the backslash, almost all Windows APIs calls accept forward slashs as well, regardless of the Windows version.
+Although the "official" path separator on Windows is the backslash, almost all Windows APIs calls accept forward slashs as well, regardless of the Windows version.
 Since Ruby on Windows returns forward slashs for `Dir.glob` and others, it is best to completely avoid backslashs in paths written in ruby code.
 This makes the code portable and more readable.
 
