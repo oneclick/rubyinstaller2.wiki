@@ -48,3 +48,7 @@ c:\>rubyinstaller.exe /verysilent /tasks=assocfiles,nomodpath
 c:\>rubyinstaller.exe /verysilent /dir="d:/rubyABC" /tasks="noassocfiles,nomodpath,noridkinstall"
 ```
 
+
+#### <a name="wiki-update_install">Q:</a> What is recommended way to update a Ruby installation?
+
+You can usually update your Ruby installation by installing into the same directory, as long as the major and minor part of the Ruby version keeps the same. If the major and minor part of the Ruby version is different (2.4 vs. 2.5), then ruby needs to be installed into a separate directory and all gems needs to be reinstalled. You can use [uru](https://bitbucket.org/jonforums/uru) to switch between different ruby versions.
