@@ -1,10 +1,12 @@
 # RubyInstaller2 for Windows porting guide for gem developers
 
+
 ## DLL loading
 
 Dependent DLLs can be loaded by using the function `RubyInstaller::Runtime.add_dll_directory` , like [in the pg gem](https://github.com/ged/ruby-pg/compare/bc5c6d9adf25305dda8b1acf3c1b8e12dbee8f7c...f27b6b3396eaae32e4982e1e5f153af4449aa1c5) .
-It is not sufficient to add the DLL directory to the PATH environment variable.
-RubyInstaller2 ignores the PATH variable for all DLL searches.
+It is not sufficient to add the DLL directory to the `PATH` environment variable.
+RubyInstaller2 ignores the `PATH` variable for all DLL searches.
+
 
 ## MSYS2 library dependency
 
@@ -26,3 +28,26 @@ MSYS2 package dependencies are installed per `pacman` command, when a gem is abo
 If the package installation fails, the output of `pacman` is printed to the console, but the gem installation continues nevertheless.
 Insofar setting a MSYS2 dependency can make the installation easier, but will not brake the gem installation in case of changed MSYS2 packages.
 Installation of MSYS2(-MINGW) packages can be disabled per `gem install gemname.gem --ignore-dependencies` .
+
+
+## Path separator
+
+Simple rule: Use backslashs for escaping and forward slashs as filesystem path separator.
+
+Even if the "official" path separator on Windows is the backslash, almost all Windows APIs calls accept forward slashs as well, regardless of the Windows version.
+Since Ruby on Windows returns forward slashs for `Dir.glob` and others, it is best to completely avoid backslashs in paths written in ruby code.
+This makes the code portable and more readable.
+
+Note: Registry access (per stdlib `win32/registry`) requires the use of backslashs.
+
+## Shell escaping
+
+Shell escaping is a very difficult thing on Windows, since there are so many different shells (cmd, powershell, bash, msvcrt) with very different and partly [obscure escaping rules](https://blogs.msdn.microsoft.com/twistylittlepassagesallalike/2011/04/23/everyone-quotes-command-line-arguments-the-wrong-way/).
+The Ruby stdlib `shellwords` supports bash escaping only (although there is an [implementation on github](https://github.com/larskanis/shellwords) for Windows shells).
+So using shellwords often makes things even worse.
+
+It is therefore best to avoid shell escaping at all by using Array argument methods where possible:
+```ruby
+system('program', 'with arguments')   # instead of system("program 'with arguments'")
+out = IO.popen('program', 'with arguments', &:read)   # instead of out = `program 'with arguments'`
+```
