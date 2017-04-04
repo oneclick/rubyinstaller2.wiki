@@ -1,7 +1,7 @@
 ## FAQs
 
 * [Are there recommendations for working with rails?](#user-content-rails)
-* [How do I perform a silent install with the RubyInstaller?](#user-content-silent_install)
+* [How do I perform a silent install with the RubyInstaller?](#user-content-silent-install)
 * [What is recommended way to update a Ruby installation?](#user-content-update-install)
 
 ***
@@ -24,7 +24,7 @@ gem "duktape"
 ```
 
 
-#### <a name="silent_install">Q:</a> How do I perform a silent install with the RubyInstaller?
+#### <a name="silent-install">Q:</a> How do I perform a silent install with the RubyInstaller?
 
 *A:* The RubyInstaller currently uses [Inno Setup](http://www.jrsoftware.org/isinfo.php) which allows two levels of silent installation (__silent__ with just an install progress window, or __very silent__ without even an install progress window) to be selected using either the `/silent` or `/verysilent` command line options.
 
@@ -50,6 +50,6 @@ c:\>rubyinstaller.exe /verysilent /dir="d:/rubyABC" /tasks="noassocfiles,nomodpa
 ```
 
 
-#### <a name="update_install">Q:</a> What is recommended way to update a Ruby installation?
+#### <a name="update-install">Q:</a> What is recommended way to update a Ruby installation?
 
 You can usually update your Ruby installation by installing into the same directory, as long as the major and minor part of the Ruby version keeps the same. If the major and minor part of the Ruby version is different (2.4 vs. 2.5), then ruby needs to be installed into a separate directory and all gems needs to be reinstalled. You can use [uru](https://bitbucket.org/jonforums/uru) to switch between different ruby versions.
