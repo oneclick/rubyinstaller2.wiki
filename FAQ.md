@@ -3,6 +3,7 @@
 * [Are there recommendations for working with rails?](#user-content-rails)
 * [How do I perform a silent install with the RubyInstaller?](#user-content-silent-install)
 * [What is recommended way to update a Ruby installation?](#user-content-update-install)
+* [Can RubyInstaller2 be used without installation (e.g. from a USB stick)?](#user-content-portable-install)
 
 ***
 #### <a name="rails">Q:</a> Are there recommendations for working with rails?
@@ -53,3 +54,12 @@ c:\>rubyinstaller.exe /verysilent /dir="d:/rubyABC" /tasks="noassocfiles,nomodpa
 #### <a name="update-install">Q:</a> What is recommended way to update a Ruby installation?
 
 You can usually update your Ruby installation by installing into the same directory, as long as the major and minor part of the Ruby version keeps the same. If the major and minor part of the Ruby version is different (2.4 vs. 2.5), then ruby needs to be installed into a separate directory and all gems needs to be reinstalled. You can use [uru](https://bitbucket.org/jonforums/uru) to switch between different ruby versions.
+
+
+
+#### <a name="portable-install">Q:</a> Can RubyInstaller2 be used without installation (e.g. from a USB stick)?
+
+Yes, both Ruby and MSYS2 can be used without installation. It doesn't matter which RubyInstaller2 download variant is being used. Both exe and 7z are suitable as base installation for a portable ruby. Obviously no start menu items are generated nor file associations or additions to the PATH on the target system. However ruby programs can be started, simply by running the binstub `*.bat` or `*.cmd` file in `<ruby-path>/bin/`. For instance double click on `f:/portable/ruby/bin/irb.cmd` to open a interactive ruby session.
+
+MSYS2 can be used in a portable ruby installation as well. The `msys64` or `msys32` directory must be placed within the ruby path or alongside to this directory. So both `f:/portable/ruby/msys64/` and `f:/portable/msys64/` would work. Please note however, that the MSYS2 shell must be started at least once, in order to initialize it's key setup for pacman.
+
