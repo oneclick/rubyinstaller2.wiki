@@ -10,24 +10,30 @@ RubyInstaller2 ignores the `PATH` variable for all DLL searches.
 
 ## MSYS2 library dependency
 
-It is possible to specify dependencies to MSYS2-packages or MSYS2-MINGW packages in the gemspec of a gem to be installed.
-Set `gemspec.metadata['msys2_dependencies']` or `gemspec.metadata['msys2_mingw_dependencies']` to a space separated list of pacman packages.
-Optionally the name can be followed by a version restriction.
-However keep in mind that MSYS2 usually provides only one version at the same time for each package.
+RubyInstaller2 allows to define dependent MSYS2 packages in the gemspec which are required for installation of the gem.
+The gem can then link to libraries of this package or make use of commands provided by the package.
+Both MINGW and MSYS2 packages can be specified, although only MINGW packages are usable as library to link to.
+
+MSYS2 packages can be specified per `gemspec.metadata['msys2_dependencies']`.
+MINGW packages can be specified per `gemspec.metadata['msys2_mingw_dependencies']`. The MINGW architecture is set at install time according to the architecture of the running ruby process.
+Therefore only the architecture independent part of the package name is expected - the prefix `mingw-w64-i686-` and `mingw-w64-x86_64-` must be omitted.
 
 Examples:
 ```
 gemspec.metadata['msys2_mingw_dependencies'] = 'libusb sqlite'
 ```
-or
+
+Optionally the name can be followed by a version restriction:
 ```
 gemspec.metadata['msys2_mingw_dependencies'] = 'libusb>=1.0.21'
 ```
+However keep in mind that MSYS2 usually provides only one version at the same time for each package.
 
 MSYS2 package dependencies are installed per `pacman` command, when a gem is about to be installed. The `extconf.rb` within a gem can access the newly installed MSYS2-MINGW libraries.
 If the package installation fails, the output of `pacman` is printed to the console, but the gem installation continues nevertheless.
-Insofar setting a MSYS2 dependency can make the installation easier, but will not brake the gem installation in case of changed MSYS2 packages.
-Installation of MSYS2(-MINGW) packages can be disabled per `gem install gemname.gem --ignore-dependencies` .
+Insofar setting a MSYS2 dependency can make the installation easier, but will not brake the gem installation in case of somehow changed MSYS2 packages.
+
+Installation of MSYS2/MINGW packages can be disabled per `gem install gemname.gem --ignore-dependencies` .
 
 
 ## Path separator
