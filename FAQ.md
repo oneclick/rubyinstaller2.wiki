@@ -10,16 +10,19 @@
 
 *A:* Until more binary gems are updated to ruby-2.4, it is often best to use `gem install <mygem> --platform ruby` to force installation of the source gem. Otherwise the gem installation often works, but fails later on with a `LoadError: cannot load such file -- 2.4/<mygem>` at runtime. For bundler-1.14+ use:
 ```sh
-bundler config force_ruby_platform true
+bundle config force_ruby_platform true
 ```
 
-For nokogiri and sqlite use:
+For rails with nokogiri and sqlite use:
 ```sh
-ridk exec pacman -S mingw-w64-x86_64-sqlite3 mingw-w64-x86_64-libxslt     # or mingw-w64-i686-* for 32 bit ruby
+ridk exec pacman -S mingw-w64-i686-sqlite3 mingw-w64-i686-libxslt      # 32 bit Ruby
+ridk exec pacman -S mingw-w64-x86_64-sqlite3 mingw-w64-x86_64-libxslt  # 64 bit Ruby
+bundle config force_ruby_platform true
 bundle config build.nokogiri --use-system-libraries
+bundle install
 ```
 
-The Javascript to produce asset files currently doesn't work with the default JScript (Microsoft Windows Script Host). However a alternative Javascript interpreter can be used by adding this line to your Gemfile:
+The Javascript, that is used to produce asset files, doesn't work with the default interpreter "JScript" (Microsoft Windows Script Host) currently. However a alternative Javascript interpreter can be used by adding this line to your Gemfile:
 ```sh
 gem "duktape"
 ```
