@@ -44,7 +44,7 @@ Although the "official" path separator on Windows is the backslash, almost all W
 Since Ruby on Windows returns forward slashs for `Dir.glob` and others, it is best to completely avoid backslashs in paths written in ruby code.
 This makes the code portable and more readable.
 
-Note: Registry access (per stdlib `win32/registry`) requires the use of backslashs.
+Note: In contrast - registry access (per stdlib `win32/registry`) requires the use of backslashs and doesn't work with forward slashs.
 
 ## Shell escaping
 
