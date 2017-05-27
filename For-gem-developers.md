@@ -3,9 +3,11 @@
 
 ## DLL loading
 
-Dependent DLLs can be loaded by setting the Windows DLL search path using the function `RubyInstaller::Runtime.add_dll_directory` , like [in the pg gem](https://github.com/ged/ruby-pg/compare/bc5c6d9adf25305dda8b1acf3c1b8e12dbee8f7c...f27b6b3396eaae32e4982e1e5f153af4449aa1c5) .
-It is not sufficient to add the DLL directory to the `PATH` environment variable.
-RubyInstaller2 ignores the `PATH` variable for all DLL searches.
+RubyInstaller2 (aka RubyInstaller-2.4 and newer) distinguishs between search paths for executables and for libraries.
+While the `PATH` environment variable defines the paths to be searched for executables, it is ignored for all DLL searches within the Ruby process.
+Dependent DLLs can instead be loaded by setting the Windows DLL search path using the function `RubyInstaller::Runtime.add_dll_directory` , like [in the pg gem](https://github.com/ged/ruby-pg/compare/bc5c6d9adf25305dda8b1acf3c1b8e12dbee8f7c...f27b6b3396eaae32e4982e1e5f153af4449aa1c5) .
+Note, that sub-processes are not affected by this setting.
+They use the [standard Windows DLL search order](https://msdn.microsoft.com/en-us/library/windows/desktop/ms682586(v=vs.85).aspx) or whatever the executable requests to use.
 
 
 ## MSYS2 library dependency
