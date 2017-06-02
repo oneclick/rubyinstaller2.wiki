@@ -1,11 +1,16 @@
 ## FAQs
 
+* [What do the RubyInstaller-2.4 install components do?](#user-content-ridk-install)
 * [Are there recommendations for working with rails?](#user-content-rails)
 * [How do I perform a silent install with the RubyInstaller?](#user-content-silent-install)
 * [What is recommended way to update a Ruby installation?](#user-content-update-install)
 * [Can RubyInstaller2 be used without installation (e.g. from a USB stick)?](#user-content-portable-install)
 
 ***
+#### <a name="ridk-install">Q:</a> What do the RubyInstaller-2.4 install components do?
+
+*A:* See the corresponding [stackoverflow question](https://stackoverflow.com/questions/44229081/what-do-these-rubyinstaller-2-4-components-do).
+
 #### <a name="rails">Q:</a> Are there recommendations for working with rails?
 
 *A:* Until more binary gems are updated to ruby-2.4, it is often best to use `gem install <mygem> --platform ruby` to force installation of the source gem. Otherwise the gem installation often works, but fails later on with a `LoadError: cannot load such file -- 2.4/<mygem>` at runtime. For bundler-1.14+ use:
