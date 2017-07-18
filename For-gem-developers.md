@@ -13,7 +13,7 @@ It can contain multiple semicolon separated unquoted absolute paths.
 The variable is interpreted at the ruby startup - later changes doesn't affect the running process.
 Please use the Ruby function `add_dll_directory` to do runtime changes to DLL search paths.
 
-#### Ruby function `add_dll_directory`
+#### Ruby function [`add_dll_directory`](http://www.rubydoc.info/github/larskanis/rubyinstaller2/RubyInstaller/Build#add_dll_directory-class_method)
 This function immediately activates additional DLL paths.
 It can be used with a block, so that the path is deactivated after the block operation, like [in the pg gem](https://github.com/ged/ruby-pg/compare/bc5c6d9adf25305dda8b1acf3c1b8e12dbee8f7c...f27b6b3396eaae32e4982e1e5f153af4449aa1c5) .
 Note, that sub-processes are not affected by this setting.
