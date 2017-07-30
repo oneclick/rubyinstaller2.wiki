@@ -47,7 +47,7 @@ Insofar setting a MSYS2 dependency can make the installation easier, but will no
 
 Installation of MSYS2/MINGW packages can be disabled per `gem install gemname.gem --ignore-dependencies` .
 
-Examples for dependency definition: [sqlite3](https://github.com/sparklemotion/sqlite3-ruby/pull/214/commits/ea4077023ff68987cc33dd1f449e35746edf1a3a), [glut](https://github.com/larskanis/glut/commit/32c7591458fda44b8a4141f77867ced9de8e8920), [fxruby](https://github.com/larskanis/fxruby/commit/233f61f51fdc9b60b08d9636017450c209b1c195)
+Examples for dependency definition: [sqlite3](https://github.com/sparklemotion/sqlite3-ruby/pull/214/commits/ea4077023ff68987cc33dd1f449e35746edf1a3a), [glut](https://github.com/larskanis/glut/commit/32c7591458fda44b8a4141f77867ced9de8e8920), [fxruby](https://github.com/larskanis/fxruby/commit/233f61f51fdc9b60b08d9636017450c209b1c195), [openssl](https://github.com/ruby/openssl/commit/061549b23758ebcce71c503cd6b75899b1196cae)
 
 ## Path separator
 
