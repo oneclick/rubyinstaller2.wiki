@@ -13,7 +13,12 @@
 
 #### <a name="rails">Q:</a> Are there recommendations for working with rails?
 
-*A:* Most of the binary gems are updated to ruby-2.4, so that most of the gems should work flawless. If you still get errors kind of `LoadError: cannot load such file -- 2.4/<mygem>`, try to update the gem and if this doesn't work, open an issue to update the binary gem.
+*A:* First of all you should make sure the MSYS2-DevKit is installed and up-to-date by running:
+```sh
+ridk install 1 2 3
+```
+
+Most of the binary gems are updated for Ruby-2.4 now, so that most of the gems should work flawless. If you still get errors kind of `LoadError: cannot load such file -- 2.4/<mygem>`, try to update the gem and if this doesn't work, open an issue to update the binary gem.
 
 Alternatively it is often possible to use `gem install <mygem> --platform ruby` to force installation of the source gem. For bundler there is only a "one for all" switch, which disables all binary gems and requires to manually install dependent pacman packages. So if you want to build all packages from source use: `bundle config force_ruby_platform true`
 
