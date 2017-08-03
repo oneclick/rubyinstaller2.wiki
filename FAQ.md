@@ -13,25 +13,16 @@
 
 #### <a name="rails">Q:</a> Are there recommendations for working with rails?
 
-*A:* Until more binary gems are updated to ruby-2.4, it is often best to use `gem install <mygem> --platform ruby` to force installation of the source gem. Otherwise the gem installation often works, but fails later on with a `LoadError: cannot load such file -- 2.4/<mygem>` at runtime. For bundler-1.14+ use:
-```sh
-bundle config force_ruby_platform true
-```
+*A:* Most of the binary gems are updated to ruby-2.4, so that most of the gems should work flawless. If you still get errors kind of `LoadError: cannot load such file -- 2.4/<mygem>`, try to update the gem and if this doesn't work, open an issue to update the binary gem.
 
-For rails with nokogiri and sqlite use:
-```sh
-ridk exec pacman -S mingw-w64-i686-sqlite3 mingw-w64-i686-libxslt      # 32 bit Ruby
-ridk exec pacman -S mingw-w64-x86_64-sqlite3 mingw-w64-x86_64-libxslt  # 64 bit Ruby
-bundle config force_ruby_platform true
-bundle config build.nokogiri --use-system-libraries
-bundle install
-```
+Alternatively it is often possible to use `gem install <mygem> --platform ruby` to force installation of the source gem. For bundler there is only a "one for all" switch, which disables all binary gems and requires to manually install dependent pacman packages. So if you want to build all packages from source use: `bundle config force_ruby_platform true`
 
-The Javascript, that is used to produce asset files, doesn't work with the default interpreter "JScript" (Microsoft Windows Script Host) currently. However a alternative Javascript interpreter can be used by adding this line to your Gemfile:
+The Javascript, that is used to produce asset files, doesn't work with the default interpreter "JScript" (Microsoft Windows Script Host). However a alternative Javascript interpreter can be used by adding this line to your Gemfile. This will be [the default in rails-5.2](https://github.com/rails/rails/pull/30015):
 ```sh
 gem "duktape"
 ```
 
+The `mysql2` gem is not ready for RubyInstaller-2.4. There is a patch to fix this. You can use it so:
 
 #### <a name="silent-install">Q:</a> How do I perform a silent install with the RubyInstaller?
 
