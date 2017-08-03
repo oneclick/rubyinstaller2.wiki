@@ -23,6 +23,13 @@ gem "duktape"
 ```
 
 The `mysql2` gem is not ready for RubyInstaller-2.4. There is a patch to fix this. You can use it so:
+```sh
+git clone https://github.com/larskanis/mysql2.git
+cd mysql2
+git checkout fix-ri2
+gem build mysql2.gemspec
+gem install mysql2-0.4.8.gem
+```
 
 #### <a name="silent-install">Q:</a> How do I perform a silent install with the RubyInstaller?
 
