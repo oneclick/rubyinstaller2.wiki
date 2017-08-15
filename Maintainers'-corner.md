@@ -1,0 +1,17 @@
+## Release a new RubyInstaller version
+
+1. Update the [CHANGELOG.md](https://github.com/oneclick/rubyinstaller2/blob/master/CHANGELOG.md) file based on the recommendations of [keepachangelog](http://keepachangelog.com).
+1. Use a headline kind of `RubyInstaller-2.4.1-3 - YYYY-MM-DD` or set a particular date in ISO format.
+   Hereby `2.4.1` is the base ruby version and `-3` is the RubyInstaller package increment.
+   The RubyInstaller package increment is reset to `-1` for each new ruby verison.
+1. In a terminal, make sure you are on master and completely up-to-date with the remote server, then run:    
+
+   `rake release:tag`
+
+   This updates the release date in CHANGELOG.md and adds a git tag like `rubyinstaller-2.4.1-3` (based on the headline) and adds the relevant CHANGELOG section as git tag annotation.
+1. `git push --follow-tags`                       # Pushes the commit and the tag to the remote server.
+1. After pushing the tag, [Appveyor CI](https://ci.appveyor.com/project/larskanis/rubyinstaller2-hbuor) will build and, if successful, uploads it to the github releases.
+1. When it's finished, open the newly created [github release](https://github.com/oneclick/rubyinstaller2/releases), verify that the content and all expected packages and signature files are available.
+   Check the release/prerelease tag and publish the release.
+
+1. Update [rubyinstaller.org](https://github.com/oneclick/rubyinstaller.org-website) ... TODO
