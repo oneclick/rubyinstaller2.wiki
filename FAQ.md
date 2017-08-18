@@ -5,6 +5,7 @@
 * [How do I perform a silent install with the RubyInstaller?](#user-content-silent-install)
 * [What is recommended way to update a Ruby installation?](#user-content-update-install)
 * [Can RubyInstaller2 be used without installation (e.g. from a USB stick)?](#user-content-portable-install)
+* [How does RubyInstaller-2.4+ handle SSL certificate authorities?](#user-content-ssl-ca-certs)
 
 ***
 #### <a name="ridk-install">Q:</a> What do the RubyInstaller-2.4 install components do?
@@ -76,3 +77,10 @@ Yes, both Ruby and MSYS2 can be used without installation. It doesn't matter whi
 
 MSYS2 can be used in a portable ruby installation as well. The `msys64` or `msys32` directory must be placed within the ruby path or alongside to this directory. So both `f:/portable/ruby/msys64/` and `f:/portable/msys64/` would work. Please note however, that the MSYS2 shell must be started at least once, in order to initialize it's key setup for pacman. And spaces in the path will cause issues when installing gems, so better avoid them.
 
+
+#### <a name="ssl-ca-certs">Q:</a> How does RubyInstaller-2.4+ handle SSL certificate authorities?
+
+We bundle a list of certificate authorities to every RubyInstaller release since version 2.4.1-1.
+It is updated with every new release to the latest CA list [distributed by the Mozilla foundation](https://wiki.mozilla.org/CA/Included_Certificates).
+See [the README-SSL](https://github.com/larskanis/rubyinstaller2/blob/master/resources/ssl/README-SSL.md) for further details.
+RubyInstaller releases before 2.4 don't bundle any certificates other than the internal certificates of rubygems.
