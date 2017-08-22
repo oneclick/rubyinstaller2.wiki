@@ -35,7 +35,7 @@ Examples:
 gemspec.metadata['msys2_mingw_dependencies'] = 'libusb sqlite'
 ```
 
-Optionally the name can be followed by a version restriction:
+Optionally the name can be followed by a version restriction as described in [the pacman man page](https://www.archlinux.org/pacman/pacman.8.html):
 ```
 gemspec.metadata['msys2_mingw_dependencies'] = 'libusb>=1.0.21'
 ```
