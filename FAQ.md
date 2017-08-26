@@ -28,7 +28,7 @@ The Javascript, that is used to produce asset files, doesn't work with the defau
 gem "duktape"
 ```
 
-The `mysql2` gem is not ready for RubyInstaller-2.4. There is a patch to fix this. You can use it so:
+The `mysql2` gem is not ready for RubyInstaller-2.4. There is a [patch to fix this](https://github.com/brianmario/mysql2/pull/875). You can use it so:
 ```sh
 git clone https://github.com/larskanis/mysql2.git
 cd mysql2
