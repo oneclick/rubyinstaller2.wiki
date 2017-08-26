@@ -76,7 +76,7 @@ You can usually update your Ruby installation by installing into the same direct
 Yes, both Ruby and MSYS2 can be used without installation. It doesn't matter which RubyInstaller2 download variant is being used - both [exe installer and 7z archive files](https://rubyinstaller.org/downloads/) are suitable as base installation for a portable ruby. Obviously no start menu items are generated nor file associations or additions to the PATH on the target system. However ruby programs can be started, simply by running the binstub `*.bat` or `*.cmd` file in `<ruby-path>/bin/`. For instance double click on `f:/portable/ruby/bin/irb.cmd` to open a interactive ruby session. Alternatively add the ruby `bin` path to the `PATH` environment variable like so:
 ```
 SET PATH=f:/portable/ruby/bin;%PATH%
-irb
+ruby -v
 ```
 
 MSYS2 can be used in a portable ruby installation as well. The `msys64` or `msys32` directory must be placed within the ruby path or alongside to this directory. So both `f:/portable/ruby/msys64/` and `f:/portable/msys64/` would work. Please note however, that the MSYS2 shell must be started at least once, in order to initialize it's key setup for pacman. And spaces in the path will cause issues when installing gems, so its better to avoid them. To enable MSYS2 and MINGW tools in cmd or powershell simply run:
