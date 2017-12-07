@@ -3,6 +3,7 @@
 * [What do the RubyInstaller-2.4 install components do?](#user-content-ridk-install)
 * [Are there recommendations for working with rails?](#user-content-rails)
 * [How do I perform a silent install with the RubyInstaller?](#user-content-silent-install)
+* [Can I automate the Ruby and MSYS2 installation?](#user-content-choco-install)
 * [What is recommended way to update a Ruby installation?](#user-content-update-install)
 * [Can RubyInstaller2 be used without installation (e.g. from a USB stick)?](#user-content-portable-install)
 * [How does RubyInstaller-2.4+ handle SSL certificate authorities?](#user-content-ssl-ca-certs)
@@ -33,7 +34,7 @@ The `mysql2` gem is not ready for RubyInstaller-2.4. There is a [patch to fix th
 gem "https://github.com/larskanis/mysql2.git", branch: "fix-ri2"
 ```
 
-#### <a name="silent-install">Q:</a> How do I perform a silent install with the RubyInstaller?
+#### <a name="silent-install">Q:</a> How do I perform a silent/unattended install with the RubyInstaller?
 
 *A:* The RubyInstaller currently uses [Inno Setup](http://www.jrsoftware.org/isinfo.php) which allows two levels of silent installation (__silent__ with just an install progress window, or __very silent__ without even an install progress window) to be selected using either the `/silent` or `/verysilent` command line options.
 
@@ -60,6 +61,9 @@ c:\>rubyinstaller.exe /verysilent /tasks=assocfiles,nomodpath
 c:\>rubyinstaller.exe /verysilent /dir="d:/rubyABC" /tasks="noassocfiles,nomodpath,noridkinstall"
 ```
 
+#### <a name="choco-install">Q:</a> Can I automate the Ruby and MSYS2 installation?
+
+*A:* The people at [Chocolatey.org](https://chocolatey.org/) provide packages for easy unattended installation of both [Ruby](https://chocolatey.org/packages/ruby) and [MSYS2](https://chocolatey.org/packages/msys2). You can install the MSYS2 development tools afterwards per `ridk install 2 3` as described on the [MSYS2 package page](https://chocolatey.org/packages/msys2). Install directory is `c:/tools/RubyXY` and `c:/tools/RubyXY` by default.
 
 #### <a name="update-install">Q:</a> What is recommended way to update a Ruby installation?
 
