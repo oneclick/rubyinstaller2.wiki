@@ -63,7 +63,7 @@ c:\>rubyinstaller.exe /verysilent /dir="d:/rubyABC" /tasks="noassocfiles,nomodpa
 
 #### <a name="choco-install">Q:</a> Can I automate the Ruby and MSYS2 installation?
 
-*A:* The people at [Chocolatey.org](https://chocolatey.org/) provide packages for easy unattended installation of both [Ruby](https://chocolatey.org/packages/ruby) and [MSYS2](https://chocolatey.org/packages/msys2). You can install the MSYS2 development tools afterwards per `ridk install 2 3` as described on the [MSYS2 package page](https://chocolatey.org/packages/msys2). Install directory is `c:/tools/RubyXY` and `c:/tools/RubyXY` by default.
+*A:* The people at [Chocolatey.org](https://chocolatey.org/) provide packages for easy unattended installation of both [Ruby](https://chocolatey.org/packages/ruby) and [MSYS2](https://chocolatey.org/packages/msys2). You can install the MSYS2 development tools afterwards per `ridk install 2 3` as described on the [MSYS2 package page](https://chocolatey.org/packages/msys2). Install directory is `c:/tools/RubyXY-x64` and `c:/tools/msys64` by default.
 
 #### <a name="update-install">Q:</a> What is recommended way to update a Ruby installation?
 
