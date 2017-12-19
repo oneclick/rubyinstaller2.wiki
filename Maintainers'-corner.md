@@ -3,6 +3,7 @@
 1. Update the [CHANGELOG.md](https://github.com/oneclick/rubyinstaller2/blob/master/CHANGELOG.md) file based on the recommendations of [keepachangelog](http://keepachangelog.com).
 1. Use a headline kind of `RubyInstaller-2.4.1-3 - YYYY-MM-DD` or set a particular date in ISO format.
    Hereby `2.4.1` is the base ruby version and `-3` is the RubyInstaller package increment.
+   Release candidates of the base ruby are labeled as `RubyInstaller-2.5.0.rc1-1` or similar.
    The RubyInstaller package increment is reset to `-1` for each new ruby verison.
 1. In a terminal, make sure you are on master and completely up-to-date with the remote server, then run:    
 
