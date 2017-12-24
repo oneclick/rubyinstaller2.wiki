@@ -70,3 +70,13 @@ It is therefore best to avoid shell escaping at all by using Array argument meth
 system('program', 'with arguments')   # instead of system("program 'with arguments'")
 out = IO.popen('program', 'with arguments', &:read)   # instead of out = `program 'with arguments'`
 ```
+
+## How to use Ruby (-head) on Appveyor for CI
+
+Appveyor is a popular cloud based CI provider for the Windows OS.
+They provide pre-installed RubyInstaller versions from 1.8 to 2.4 as both 32-bit and 64-bit flavours installed into [these directories](https://www.appveyor.com/docs/build-environment/#ruby).
+They can be selected through the test matrix by setting the PATH environment variable like in [this example](https://github.com/larskanis/libusb/blob/master/appveyor.yml).
+
+In addition it's possible to run tests on the [latest ruby-head version](https://github.com/oneclick/rubyinstaller2/releases/tag/rubyinstaller-head).
+It is not pre-installed by Appveyor, but can be downloaded and installed easily.
+See the above example or [this commit](https://github.com/ged/ruby-pg/commit/84776397c160a509286f61705605a3478864f1dd) for one way to do this.
