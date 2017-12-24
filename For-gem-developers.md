@@ -1,7 +1,12 @@
 # RubyInstaller2 for Windows porting guide for gem developers
 
+* [DLL loading](#user-content-dll-loading)
+* [MSYS2 library dependency](#user-content-rails)
+* [Path separator](#user-content-silent-install)
+* [Shell escaping](#user-content-choco-install)
+* [How to use Ruby (-head) on Appveyor for CI?](#user-content-update-install)
 
-## DLL loading
+## <a name="dll-loading"/> DLL loading
 
 RubyInstaller2 (aka RubyInstaller-2.4 and newer) distinguishs between search paths for executables and for libraries (DLLs).
 While the `PATH` environment variable defines the paths to be searched for executables, it is ignored for all DLL searches within the Ruby process.
