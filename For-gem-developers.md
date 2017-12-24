@@ -1,10 +1,10 @@
 # RubyInstaller2 for Windows porting guide for gem developers
 
 * [DLL loading](#user-content-dll-loading)
-* [MSYS2 library dependency](#user-content-rails)
-* [Path separator](#user-content-silent-install)
-* [Shell escaping](#user-content-choco-install)
-* [How to use Ruby (-head) on Appveyor for CI?](#user-content-update-install)
+* [MSYS2 library dependency](#user-content-msys2-library-dependency)
+* [Path separator](#user-content-path-separator)
+* [Shell escaping](#user-content-shell-escaping)
+* [How to use Ruby (-head) on Appveyor for CI?](#user-content-appveyor)
 
 ## <a name="dll-loading"/> DLL loading
 
@@ -25,7 +25,7 @@ Note, that sub-processes are not affected by this setting.
 They use the [standard Windows DLL search order](https://msdn.microsoft.com/en-us/library/windows/desktop/ms682586(v=vs.85).aspx) or whatever the executable requests to use.
 
 
-## MSYS2 library dependency
+## <a name="msys2-library-dependency"/> MSYS2 library dependency
 
 RubyInstaller2 allows to define dependent MSYS2 packages in the gemspec which are required for installation of the gem.
 The gem can then link to libraries of this package or make use of commands provided by the package.
@@ -54,7 +54,7 @@ Installation of MSYS2/MINGW packages can be disabled per `gem install gemname.ge
 
 Examples for dependency definition: [sqlite3](https://github.com/sparklemotion/sqlite3-ruby/pull/214/commits/ea4077023ff68987cc33dd1f449e35746edf1a3a), [glut](https://github.com/larskanis/glut/commit/32c7591458fda44b8a4141f77867ced9de8e8920), [fxruby](https://github.com/larskanis/fxruby/commit/233f61f51fdc9b60b08d9636017450c209b1c195), [openssl](https://github.com/ruby/openssl/commit/061549b23758ebcce71c503cd6b75899b1196cae)
 
-## Path separator
+## <a name="path-separator"/> Path separator
 
 Simple rule: Use backslashs for escaping and forward slashs as filesystem path separator.
 
@@ -64,7 +64,7 @@ This makes the code portable and more readable.
 
 Note: In contrast - registry access (per stdlib `win32/registry`) requires the use of backslashs and doesn't work with forward slashs.
 
-## Shell escaping
+## <a name="shell-escaping"/> Shell escaping
 
 Shell escaping is a very difficult thing on Windows, since there are so many different shells (cmd, powershell, bash, msvcrt) with very different and partly [obscure escaping rules](https://blogs.msdn.microsoft.com/twistylittlepassagesallalike/2011/04/23/everyone-quotes-command-line-arguments-the-wrong-way/).
 The Ruby stdlib `shellwords` supports bash escaping only (although there is an [implementation on github](https://github.com/larskanis/shellwords) for Windows shells).
@@ -76,7 +76,7 @@ system('program', 'with arguments')   # instead of system("program 'with argumen
 out = IO.popen('program', 'with arguments', &:read)   # instead of out = `program 'with arguments'`
 ```
 
-## How to use Ruby (-head) on Appveyor for CI
+## <a name="appveyor"/> How to use Ruby (-head) on Appveyor for CI
 
 Appveyor is a popular cloud based CI provider for the Windows OS.
 They provide pre-installed RubyInstaller versions from 1.8 to 2.4 as both 32-bit and 64-bit flavours installed into [these directories](https://www.appveyor.com/docs/build-environment/#ruby).
