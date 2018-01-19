@@ -84,4 +84,4 @@ They can be selected through the test matrix by setting the PATH environment var
 
 In addition it's possible to run tests on the [latest ruby-head version](https://github.com/oneclick/rubyinstaller2/releases/tag/rubyinstaller-head).
 It is not pre-installed by Appveyor, but can be downloaded and installed easily.
-See the above example or [this commit](https://github.com/ged/ruby-pg/commit/84776397c160a509286f61705605a3478864f1dd) for one way to do this.
+See the above example or [this commit](https://github.com/sparklemotion/nokogiri/commit/cc80904c9770e83df97548e02f5c829fe24a25bc) for one way to do this.
