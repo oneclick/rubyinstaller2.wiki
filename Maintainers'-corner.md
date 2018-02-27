@@ -13,6 +13,7 @@
 1. `git push --follow-tags`                       # Pushes the commit and the tag to the remote server.
 1. After pushing the tag, [Appveyor CI](https://ci.appveyor.com/project/larskanis/rubyinstaller2-hbuor) will build and, if successful, uploads it to the github releases.
 1. When it's finished, open the newly created [github release](https://github.com/oneclick/rubyinstaller2/releases), verify that the content and all expected packages and signature files are available.
+   Set the tag name to the name created by `rake release:tag`.
    Check the release/prerelease tag and publish the release.
 
 1. Update [rubyinstaller.org](https://github.com/oneclick/rubyinstaller.org-website) ... TODO
