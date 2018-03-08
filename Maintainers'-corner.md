@@ -20,5 +20,6 @@
 1. Run `rake release:add` to fill `downloads.yml` with missing releases retrieved from github.
 1. Manually set attribute `show`, so that the latest release of each ruby branch is shown on the download page.
 1. Manually set attribute `recommended`, so that the recommended release for new installations is highlighted on the download page.
+1. Add a new release post to the `_posts` directory.
 1. Verify everything looks good by running `jekyll serve` and browsing to http://localhost:4000
 1. Push to the github repository and wait for the updates being available on https://rubyinstaller.org . It can take up to one hour until all nodes in the CDN are up-to-date.
