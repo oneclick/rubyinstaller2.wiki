@@ -29,9 +29,9 @@ The Javascript, that is used to produce asset files, doesn't work with the defau
 gem "duktape"
 ```
 
-The `mysql2` gem is not ready for RubyInstaller-2.4. There is a [patch to fix this](https://github.com/brianmario/mysql2/pull/875). Until it's merged, you can use it in your `Gemfile` like:
+The `sqlite3` gem is not ready for RubyInstaller-2.5. It can still be There is a [patch to fix this](https://github.com/brianmario/mysql2/pull/875). Until it's merged, you can use it in your `Gemfile` like:
 ```ruby
-gem "https://github.com/larskanis/mysql2.git", branch: "fix-ri2"
+gem 'sqlite3', git: "https://github.com/larskanis/sqlite3-ruby", branch: "add-gemspec"
 ```
 
 #### <a name="silent-install">Q:</a> How do I perform a silent/unattended install with the RubyInstaller?
