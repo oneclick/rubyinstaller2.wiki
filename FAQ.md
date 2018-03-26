@@ -33,6 +33,11 @@ The `sqlite3` gem is not yet ready for RubyInstaller-2.5. However it can be used
 ```ruby
 gem 'sqlite3', git: "https://github.com/larskanis/sqlite3-ruby", branch: "add-gemspec"
 ```
+Additionally you have to install the sqlite3 pacman package on the command line and run bundler again:
+```cmd
+ridk exec pacman -S mingw-w64-x86_64-sqlite3
+bundle install
+```
 
 #### <a name="silent-install">Q:</a> How do I perform a silent/unattended install with the RubyInstaller?
 
