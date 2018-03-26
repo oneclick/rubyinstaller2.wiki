@@ -29,7 +29,7 @@ The Javascript, that is used to produce asset files, doesn't work with the defau
 gem "duktape"
 ```
 
-The `sqlite3` gem is not ready for RubyInstaller-2.5. It can still be There is a [patch to fix this](https://github.com/brianmario/mysql2/pull/875). Until it's merged, you can use it in your `Gemfile` like:
+The `sqlite3` gem is not yet ready for RubyInstaller-2.5. However it can be used per `git:` source in your `Gemfile` as proposed [here](https://github.com/sparklemotion/sqlite3-ruby/pull/229). Until it's merged, you can use it in your `Gemfile` by this line:
 ```ruby
 gem 'sqlite3', git: "https://github.com/larskanis/sqlite3-ruby", branch: "add-gemspec"
 ```
