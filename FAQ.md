@@ -71,9 +71,21 @@ c:\>rubyinstaller.exe /verysilent /tasks=assocfiles,nomodpath
 c:\>rubyinstaller.exe /verysilent /dir="d:/rubyABC" /tasks="noassocfiles,nomodpath,noridkinstall"
 ```
 
+[Ruby+Devkit](https://rubyinstaller.org/2018/03/29/rubyinstaller-2.5.1-1-and-2.4.4-1-released.html) installs Ruby and MSYS2 with development packages within the destination path.
+However please note, that the MSYS2 installation must be completed by executing `<dest-path>/bin/ridk install 1` after the installer has finished.
+This for instance properly sets trusted GPG keys up, so that `pacman` can work.
+
+The `/components` parameter can control whether MSYS2 Devkit shall be installed for the Ruby+Devkit installer version.
+The default is `/components=ruby,msys2`.
+
+
 #### <a name="choco-install">Q:</a> Can I automate the Ruby and MSYS2 installation?
 
-*A:* The people at [Chocolatey.org](https://chocolatey.org/) provide packages for easy unattended installation of both [Ruby](https://chocolatey.org/packages/ruby) and [MSYS2](https://chocolatey.org/packages/msys2). You can install the MSYS2 development tools afterwards per `ridk install 2 3` as described on the [MSYS2 package page](https://chocolatey.org/packages/msys2). Install directory is `c:/tools/RubyXY-x64` and `c:/tools/msys64` by default.
+*A:* There are two easy possibilities: Either use Ruby+Devkit installer [above](#user-content-silent-install) or Chocolatey.
+
+The people at [Chocolatey.org](https://chocolatey.org/) provide packages for easy unattended installation of both [Ruby](https://chocolatey.org/packages/ruby) and [MSYS2](https://chocolatey.org/packages/msys2).
+You can install the MSYS2 development tools afterwards per `ridk install 2 3` as described on the [MSYS2 package page](https://chocolatey.org/packages/msys2).
+Install directory is `c:/tools/RubyXY-x64` and `c:/tools/msys64` by default.
 
 #### <a name="update-install">Q:</a> What is recommended way to update a Ruby installation?
 
