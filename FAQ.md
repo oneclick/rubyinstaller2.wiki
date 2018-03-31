@@ -24,9 +24,14 @@ Most of the binary gems are updated for Ruby-2.4 now, so that most of the gems s
 
 Alternatively it is often possible to use `gem install <mygem> --platform ruby` to force installation of the source gem. Unfortunately bundler provides an "one for all" switch only, which disables all binary gems and requires to manually install dependent pacman packages. So only if you want to build all packages from source use: `bundle config force_ruby_platform true`
 
-The Javascript, that is used to produce asset files, doesn't work with the default interpreter "JScript" (Microsoft Windows Script Host). However a alternative Javascript interpreter can be used by adding this line to your Gemfile. This will be [the default in rails-5.2](https://github.com/rails/rails/pull/30015):
+The Javascript, that is used to produce asset files, doesn't work with the default interpreter "JScript" (Microsoft Windows Script Host). However the Javascript interpreter [duktape](http://duktape.org/) can easily be used by adding this line to your `Gemfile`. This is [the default in rails-5.2](https://github.com/rails/rails/pull/30015):
 ```sh
 gem "duktape"
+```
+Duktape has ES5.1, but only partial ES6 support. If your project requires ES6 you can alternatively use [Node.js](https://nodejs.org/). You need to run pacman and rails with `ridk enable` or `ridk exec`:
+```cmd
+ridk exec pacman -S mingw-w64-x86_64-nodejs
+ridk exec rails s
 ```
 
 The `sqlite3` gem is not yet ready for RubyInstaller-2.5. However it can be used per `git:` source in your `Gemfile` as proposed [here](https://github.com/sparklemotion/sqlite3-ruby/pull/229). Until it's merged, you can use it in your `Gemfile` by this line:
