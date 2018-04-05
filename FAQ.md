@@ -34,7 +34,7 @@ ridk exec pacman -S mingw-w64-x86_64-nodejs
 ridk exec rails s
 ```
 
-The `sqlite3` and `msgpack` gems are not yet ready for RubyInstaller-2.5. However they can be used per `git:` source in your `Gemfile` as proposed [here](https://github.com/sparklemotion/sqlite3-ruby/pull/229). Until it's merged, you can use it in your `Gemfile` by this line:
+The `sqlite3` and `msgpack` gems are not yet ready for RubyInstaller-2.5. However they can be used per `git:` source in your `Gemfile` as proposed [here](https://github.com/sparklemotion/sqlite3-ruby/pull/229). Until it's merged, you can use it in your `Gemfile` by these lines:
 ```ruby
 gem 'sqlite3', git: "https://github.com/larskanis/sqlite3-ruby", branch: "add-gemspec"
 gem "msgpack", git: "https://github.com/msgpack/msgpack-ruby"
