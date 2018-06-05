@@ -98,11 +98,17 @@ SET PATH=f:/portable/ruby/bin;%PATH%
 ruby -v
 ```
 
-MSYS2 can be used in a portable ruby installation as well. The `msys64` or `msys32` directory must be placed within the ruby path or alongside to this directory. So both `f:/portable/ruby/msys64/` and `f:/portable/msys64/` would work. Please note however, that the MSYS2 shell must be started at least once, in order to initialize it's key setup for pacman. And spaces in the path will cause issues when installing gems, so its better to avoid them. To enable MSYS2 and MINGW tools in cmd or powershell simply run:
+MSYS2-Devkit can be used in a portable ruby installation as well. You can either use the Ruby+Devkit installer or place the `msys64` or `msys32` directory within the ruby path or alongside to this directory. Both `f:/portable/ruby/msys64/` and `f:/portable/msys64/` would work. Spaces in the path will cause issues when installing gems, so its better to avoid them. To enable MSYS2 and MINGW tools in cmd or powershell simply run:
 ```
 ridk enable
 ```
 
+One pitfall of portable installs is, that gem binstubs (like `bundle` or `rails` commands) contain an absolute path.
+A workaround is to replace the file header of `<ruby-dir>/bin/<command>.bat` by:
+```
+@ECHO OFF
+@"%~dp0ruby.exe" "%~dpn0" %*
+```
 
 #### <a name="ssl-ca-certs">Q:</a> How does RubyInstaller-2.4+ handle SSL certificate authorities?
 
