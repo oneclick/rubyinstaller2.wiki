@@ -7,7 +7,7 @@
    The RubyInstaller package increment is reset to `-1` for each new ruby verison.
 1. In a terminal, make sure you are on master and completely up-to-date with the remote server, then run:    
 
-   `rake release:tag`
+   `rake release:tag[RubyInstaller-2.4.1-3]`
 
    This updates the release date in CHANGELOG.md and adds a git tag like `rubyinstaller-2.4.1-3` (based on the headline) and adds the relevant CHANGELOG section as git tag annotation.
 1. `git push --follow-tags`                       # Pushes the commit and the tag to the remote server.
