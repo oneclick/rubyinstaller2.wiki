@@ -103,12 +103,7 @@ MSYS2-Devkit can be used in a portable ruby installation as well. You can either
 ridk enable
 ```
 
-One pitfall of portable installs is, that gem binstubs (like `bundle` or `rails` commands) contain an absolute path. See the [issue here](https://github.com/rubygems/rubygems/pull/2119).
-A workaround is to replace the file header of `<ruby-dir>/bin/<command>.bat` by:
-```
-@ECHO OFF
-@"%~dp0ruby.exe" "%~dpn0" %*
-```
+One pitfall of older versions of rubygems was that they generated gem binstubs (like `bundle` or `rails` commands) with an absolute path. This is fixed in rubygems-3.0.0, so make sure to update rubygems per `gem update --system` before installing gems. See the [issue here](https://github.com/rubygems/rubygems/pull/2119).
 
 #### <a name="ssl-ca-certs">Q:</a> How does RubyInstaller-2.4+ handle SSL certificate authorities?
 
