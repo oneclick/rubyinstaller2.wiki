@@ -56,7 +56,7 @@ The manual steps are:
 4. Run ruby with `--jit` option and verify that JIT is working by `--jit-verbose=1`.
 
 The manual steps will become unnecessary in a future release, when ruby's JIT is more mature.
-So far JIT on Windows doesn't use a minimized header file, so that JIT compilation is around 100 times slower than on other operation systems.
+So far JIT on Windows doesn't use a minimized header file, which is the main reason for that JIT compilation is around 100 times slower than on other operation systems.
 
 
 #### <a name="silent-install">Q:</a> How do I perform a silent/unattended install with the RubyInstaller?
