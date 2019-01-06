@@ -4,7 +4,7 @@
 It can be used in cmd and powershell.
 
 See `ridk help` for available sub-commands:
-
+```
   Usage:
       C:/Ruby24-x64/bin/ridk.cmd [option]
 
@@ -16,8 +16,11 @@ See `ridk help` for available sub-commands:
       version                   Print RubyInstaller and MSYS2 versions
       use                       Switch to a different ruby version
       help | --help | -? | /?   Display this help and exit
+```
 
 ### ridk install
+
+See the following [answer on Stackoverflow](https://stackoverflow.com/questions/44229081/what-do-these-rubyinstaller-2-4-components-do).
 
 ### ridk enable / disable
 
@@ -40,4 +43,15 @@ This prints a series of ruby related version information to the console.
 Please use this output to [submit issues](https://github.com/oneclick/rubyinstaller2/issues).
 
 ### ridk use
+
+This sub-command can be used to switch the active ruby version within the running command shell.
+The interactive mode can be started on a console window with `ridk use`.
+By default it scans the Windows registry for RubyInstaller versions and let's you choose a version to change to.
+
+Alternatively a config file with paths to all found ruby versions can be created per `ridk use update`.
+The config file is subsequently used and replaces the registry scan.
+
+It is also possible to select per regular expression.
+With standard RubyInstaller paths `ridk use /25-/` selects the x64 version ruby-2.5 while
+`ridk use /25$/` selects the corresponding x86 version.
 
