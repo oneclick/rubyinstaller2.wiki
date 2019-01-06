@@ -2,6 +2,7 @@
 
 * [What do the RubyInstaller-2.4 install components do?](#user-content-ridk-install)
 * [Are there recommendations for working with rails?](#user-content-rails)
+* [How can I use the ruby JIT?](#user-content-jit)
 * [How do I perform a silent install with the RubyInstaller?](#user-content-silent-install)
 * [Can I automate the Ruby and MSYS2 installation?](#user-content-choco-install)
 * [What is recommended way to update a Ruby installation?](#user-content-update-install)
@@ -40,6 +41,23 @@ gem 'sqlite3', git: "https://github.com/sparklemotion/sqlite3-ruby"
 gem "msgpack", git: "https://github.com/msgpack/msgpack-ruby"
 ```
 This automatically installs the `mingw-w64-x86_64-sqlite3` pacman package when you run `bundler install` .
+
+
+#### <a name="jit">Q:</a> How can I use the ruby JIT?
+
+*A:* Ruby-2.6 introduces a JIT compiler as an experimental feature.
+It can be used with RubyInstaller, however it currently requires manual steps to work and in the end is so slow, that it is of no practical use.
+
+The manual steps are:
+1. Download and install Ruby+Devkit version 2.6.0-1-x64.
+2. Move the directory `msys64` from `<install-dir>/msys64` to `C:/msys64`.
+   The target path is currently hardcoded into the ruby executable.
+3. Run `ridk enable` to set environment variables required for MSYS2.
+4. Run ruby with `--jit` option and verify that JIT is working by `--jit-verbose=1`.
+
+The manual steps will become unnecessary in a future release, when ruby's JIT is more mature.
+So far JIT on Windows doesn't use a minimized header file, so that JIT compilation is around 100 times slower than on other operation systems.
+
 
 #### <a name="silent-install">Q:</a> How do I perform a silent/unattended install with the RubyInstaller?
 
