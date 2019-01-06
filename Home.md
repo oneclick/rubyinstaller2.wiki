@@ -4,3 +4,5 @@ Welcome to the RubyInstaller2 wiki!
 * [[For gem developers]]
 * [[Maintainers' corner]]
 * [[How-to-Contribute]]
+* [[The ridk tool]]
+
