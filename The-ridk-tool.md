@@ -47,11 +47,12 @@ Please use this output to [submit issues](https://github.com/oneclick/rubyinstal
 This sub-command can be used to switch the active ruby version within the running command shell.
 The interactive mode can be started on a console window with `ridk use`.
 By default it scans the Windows registry for RubyInstaller versions and let's you choose a version to change to.
+All RubyInstaller versions down to 1.8.7 are supported.
 
-Alternatively a config file with paths to all found ruby versions can be created per `ridk use update`.
+Alternatively to scanning the registry a config file with ruby paths can be used.
+It can be created per `ridk use update` and is populated with all ruby versions that have been found in the registry.
 The config file is subsequently used and replaces the registry scan.
+If a new ruby version has been installed, the config file can be updated `ridk use update`, so that the new ruby becomes selectable.
 
 It is also possible to select per regular expression.
-With standard RubyInstaller paths `ridk use /25-/` selects the x64 version ruby-2.5 while
-`ridk use /25$/` selects the corresponding x86 version.
-
+With standard RubyInstaller paths `ridk use /25-/` selects the x64 version ruby-2.5 while `ridk use /25$/` selects the corresponding x86 version.
