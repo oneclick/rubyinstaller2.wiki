@@ -56,3 +56,5 @@ If a new ruby version has been installed, the config file can be updated `ridk u
 
 It is also possible to select per regular expression.
 With standard RubyInstaller paths `ridk use /25-/` selects the x64 version ruby-2.5 while `ridk use /25$/` selects the corresponding x86 version.
+
+`ridk use` always keeps itself in the `PATH`, so that it is possible to keep using it, even if the selected ruby version doesn't provide `ridk use`
