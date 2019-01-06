@@ -70,7 +70,7 @@ It can be created per `ridk use update` and is populated with all ruby versions 
 The config file is subsequently used and replaces the registry scan.
 If a new ruby version has been installed, the config file can be updated `ridk use update`, so that the new ruby becomes selectable.
 
-#### ridk use /<regex>/
+#### ridk use /regex/
 
 It is also possible to select per regular expression.
 With standard RubyInstaller paths `ridk use /25-/` selects the x64 version ruby-2.5 while `ridk use /25$/` selects the corresponding x86 version.
