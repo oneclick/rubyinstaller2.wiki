@@ -104,8 +104,18 @@ Install directory is `c:/tools/RubyXY-x64` and `c:/tools/msys64` by default.
 
 #### <a name="update-install">Q:</a> What is recommended way to update a Ruby installation?
 
-You can usually update your Ruby installation by installing into the same directory, as long as the major and minor part of the Ruby version keeps the same. If the major and minor part of the Ruby version is different (2.4 vs. 2.5), then ruby needs to be installed into a separate directory and all gems needs to be reinstalled. You can use [uru](https://bitbucket.org/jonforums/uru) or the bundled [ridk use tool](https://github.com/oneclick/rubyinstaller2/wiki/The-ridk-tool#ridk-use) to switch between different ruby versions.
+You can usually update your Ruby installation by installing into the same directory, as long as the major and minor part of the Ruby version keeps the same. If the major and minor part of the Ruby version is different (2.4 vs. 2.5), then ruby needs to be installed into a separate directory and all gems needs to be reinstalled.
 
+First of all install `bundler` into a new ruby version, unless you're running Ruby-2.6 or newer, since they have bundler builtin.
+Then it's best practice to install required gems per `bundle install` like so:
+
+```sh
+gem install bundler
+cd your-application
+bundle install
+```
+
+You can use [uru](https://bitbucket.org/jonforums/uru) or the bundled [ridk use tool](https://github.com/oneclick/rubyinstaller2/wiki/The-ridk-tool#ridk-use) to switch between different ruby versions.
 
 
 #### <a name="portable-install">Q:</a> Can RubyInstaller2 be used without installation (e.g. from a USB stick)?
