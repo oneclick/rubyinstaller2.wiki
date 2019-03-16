@@ -10,7 +10,7 @@
 * [How does RubyInstaller-2.4+ handle SSL certificate authorities?](#user-content-ssl-ca-certs)
 
 ***
-#### <a name="ridk-install">Q:</a> What do the RubyInstaller-2.4 install components do?
+#### <a name="ridk-install">Q:</a> What do the RubyInstaller-2.4+ install components do?
 
 *A:* See the corresponding [stackoverflow question](https://stackoverflow.com/questions/44229081/what-do-these-rubyinstaller-2-4-components-do).
 
