@@ -1,6 +1,6 @@
 ## FAQs
 
-* [What do the RubyInstaller-2.4 install components do?](#user-content-ridk-install)
+* [What do the RubyInstaller-2.4+ install components do?](#user-content-ridk-install)
 * [Are there recommendations for working with rails?](#user-content-rails)
 * [How can I use the ruby JIT?](#user-content-jit)
 * [How do I perform a silent install with the RubyInstaller?](#user-content-silent-install)
