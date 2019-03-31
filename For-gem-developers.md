@@ -1,6 +1,7 @@
 # RubyInstaller2 for Windows porting guide for gem developers
 
 * [DLL loading](#user-content-dll-loading)
+* [Debug DLL loading](#user-content-debug-dll-loading)
 * [MSYS2 library dependency](#user-content-msys2-library-dependency)
 * [Path separator](#user-content-path-separator)
 * [Shell escaping](#user-content-shell-escaping)
@@ -23,6 +24,19 @@ This function immediately activates additional DLL paths.
 It can be used with a block, so that the path is deactivated after the block operation, like [in the pg gem](https://github.com/ged/ruby-pg/compare/bc5c6d9adf25305dda8b1acf3c1b8e12dbee8f7c...f27b6b3396eaae32e4982e1e5f153af4449aa1c5) .
 Note, that sub-processes are not affected by this setting.
 They use the [standard Windows DLL search order](https://msdn.microsoft.com/en-us/library/windows/desktop/ms682586(v=vs.85).aspx) or whatever the executable requests to use.
+
+## <a name="debug-dll-loading"/> Debug DLL loading
+
+Windows DLL loading is [very complicated](https://docs.microsoft.com/en-us/windows/desktop/dlls/dynamic-link-library-search-order) and depends on so many settings, that it's often not obviously, why it fails and what exactly fails.
+Windows is also often not very verbose about failures in DLL loading.
+
+Fortunately it's possible to enable additional debugging information which helps to track down such issues.
+This registry setting enables DLL loader debug flags.
+Now `ruby.exe` can be started per `gdb`, which prints these debug information to the console window like so:
+```
+  regedit debug-loader.reg
+  gdb --args ruby -S rails s
+```
 
 
 ## <a name="msys2-library-dependency"/> MSYS2 library dependency
