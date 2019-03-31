@@ -31,7 +31,7 @@ Windows DLL loading is [very complicated](https://docs.microsoft.com/en-us/windo
 Windows is also often not very verbose about failures in DLL loading.
 
 Fortunately it's possible to enable additional debugging information which helps to track down such issues.
-This registry setting enables DLL loader debug flags.
+This [registry setting file](https://gist.githubusercontent.com/larskanis/7b923e3c4abed5cd39b23597afb220d2/raw/debug-loader.reg) enables DLL loader debug flags.
 Now `ruby.exe` can be started per `gdb`, which prints these debug information to the console window like so:
 ```
   regedit debug-loader.reg
