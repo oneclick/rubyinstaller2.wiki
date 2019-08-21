@@ -49,7 +49,7 @@ This automatically installs the `mingw-w64-x86_64-sqlite3` pacman package when y
 It can be used with RubyInstaller, however it currently requires manual steps to work and in the end is so slow, that it is of no practical use.
 
 The manual steps are:
-1. Download and install Ruby+Devkit version 2.6.0-1-x64.
+1. Download and install Ruby+Devkit version 2.6.*-x64.
 2. Move the directory `msys64` from `<install-dir>/msys64` to `C:/msys64`.
    The target path is currently hardcoded into the ruby executable.
 3. Run `ridk enable` to set environment variables required for MSYS2.
