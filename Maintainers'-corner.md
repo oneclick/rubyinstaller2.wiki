@@ -18,6 +18,7 @@
 
 1. Now pull/clone https://github.com/oneclick/rubyinstaller.org-website
 1. Run `rake release:add` to fill `downloads.yml` with missing releases retrieved from github.
+1. Make sure [osslsigncode](https://github.com/larskanis/osslsigncode) is installed.
 1. Run `rake release:sign` to add a code signature to all exe files just downloaded.
    This re-signs by gpg and updates the SHA256 hash values.
    All changed files are deleted from the github release and re-uploaded.
