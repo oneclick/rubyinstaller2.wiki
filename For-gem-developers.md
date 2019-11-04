@@ -86,8 +86,9 @@ So using shellwords often makes things even worse.
 
 It is therefore best to avoid shell escaping at all by using Array argument methods where possible:
 ```ruby
-system('program', 'with arguments')   # instead of system("program 'with arguments'")
+system('program', 'with arguments')                     # instead of system("program 'with arguments'")
 out = IO.popen(['program', 'with arguments'], &:read)   # instead of out = `program 'with arguments'`
+sh "ruby", "program.rb", somearg                        # in a Rakefile
 ```
 
 ## <a name="appveyor"/> How to use Ruby (-head) on Appveyor for CI
