@@ -35,6 +35,7 @@ This [registry setting file](https://gist.githubusercontent.com/larskanis/7b923e
 Now `ruby.exe` can be started per `gdb`, which (after typing `r` and Enter) prints useful debug information to the console window like so:
 ```
   regedit debug-loader.reg
+  pacman -S mingw-w64-x86_64-gdb
   gdb --args ruby -S rails s
 ```
 
