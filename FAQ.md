@@ -1,6 +1,7 @@
 ## FAQs
 
 * [What do the RubyInstaller-2.4+ install components do?](#user-content-ridk-install)
+* [Can I share one Devkit for multiple Ruby versions?](#user-content-shared-devkit)
 * [Are there recommendations for working with rails?](#user-content-rails)
 * [How can I use the ruby JIT?](#user-content-jit)
 * [How do I perform a silent install with the RubyInstaller?](#user-content-silent-install)
@@ -13,6 +14,25 @@
 #### <a name="ridk-install">Q:</a> What do the RubyInstaller-2.4+ install components do?
 
 *A:* See the corresponding [stackoverflow question](https://stackoverflow.com/questions/44229081/what-do-these-rubyinstaller-2-4-components-do).
+
+#### <a name="shared-devkit">Q:</a> Can I share one Devkit for multiple Ruby versions?
+
+Yes, it's possible to use one MSYS2-Devkit for multiple Rubies. This can save a lot of disk space and makes updating MSYS2 easier. The downside is that updating MSYS2 sometimes delivers incompatible changes that can break older RubyInstaller releases.
+
+You can use the Ruby+Devkit installer and move the `msys64` or `msys32` directory from within the Ruby path to one level higher, so that it's stored alongside of multiple ruby directories. The storage location within the Ruby directory is preferred, so that it's necessary to delete all these `msys64` or `msys32` directories in order to use the shared Devkit. For instance:
+```
+  move c:\Ruby27-x64\msys64 c:\
+  rmdir /s /q c:\Ruby26-x64\msys64
+  rmdir /s /q c:\Ruby25-x64\msys64
+```
+
+Now all three Ruby versions share the same MSYS2-Devkit at `c:\msys64`. The command `ridk version` can be used to verify that the intended MSYS2-Devkit location is in use:
+```
+$ c:\Ruby26-x64\bin\ridk version
+[...]
+msys2:
+  path: C:\msys64
+```
 
 #### <a name="rails">Q:</a> Are there recommendations for working with rails?
 
