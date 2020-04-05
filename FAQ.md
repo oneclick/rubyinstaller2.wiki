@@ -36,31 +36,27 @@ msys2:
 
 #### <a name="rails">Q:</a> Are there recommendations for working with rails?
 
-*A:* First of all you should make sure the MSYS2-DevKit is installed and up-to-date by running:
+*A:* First of all you should make sure the MSYS2-DevKit is installed by running:
 ```sh
-ridk install 1 2 3
+ridk install 1 3
 ```
 
-Most of the binary gems are updated for Ruby-2.4 now, so that most of the gems should work flawless. If you still get errors kind of `LoadError: cannot load such file -- 2.4/<mygem>`, try to update the gem and if this doesn't work, open an issue to update the binary gem.
+Rails needs a Javascript environment with Yarn to work. So you have to install [Node.js](https://nodejs.org/en/download/) and [Yarn](https://classic.yarnpkg.com/en/docs/install/#windows-stable) and let the installer add it to the PATH.
+
+Then you should be able to successfully run rails-6.0 kind of:
+```sh
+gem install rails
+rails new myapp
+cd myapp
+rails g scaffold cats name:string
+rails db:migrate
+rails s
+```
+and connect to http://localhost:3000/cats . Have fun!
+
+Most of the binary gems are updated for Ruby-2.6, but not necessary for Ruby-2.7. If you get errors kind of `LoadError: cannot load such file -- 2.7/<mygem>` or `gem requires Ruby version >= 2.3, < 2.7.dev`, try to update the gem and if this doesn't work, downgrade Ruby or open an issue in the related project to update the binary gem.
 
 Alternatively it is often possible to use `gem install <mygem> --platform ruby` to force installation of the source gem. Unfortunately bundler provides an "one for all" switch only, which disables all binary gems and requires to manually install dependent pacman packages. So only if you want to build all packages from source use: `bundle config force_ruby_platform true`
-
-The Javascript, that is used to produce asset files, doesn't work with the default interpreter "JScript" (Microsoft Windows Script Host). However the Javascript interpreter [duktape](http://duktape.org/) can easily be used by adding this line to your `Gemfile`. This is [the default in rails-5.2](https://github.com/rails/rails/pull/30015):
-```sh
-gem "duktape"
-```
-Duktape has ES5.1, but only partial ES6 support. If your project requires ES6 you can alternatively use [Node.js](https://nodejs.org/). You need to run pacman and rails with `ridk enable` or `ridk exec`:
-```cmd
-ridk exec pacman -S mingw-w64-x86_64-nodejs
-ridk exec rails s
-```
-
-The `sqlite3` and `msgpack` gems are not yet ready for RubyInstaller-2.5. However they can be used per `git:` source in your `Gemfile` like so:
-```ruby
-gem 'sqlite3', git: "https://github.com/sparklemotion/sqlite3-ruby"
-gem "msgpack", git: "https://github.com/msgpack/msgpack-ruby"
-```
-This automatically installs the `mingw-w64-x86_64-sqlite3` pacman package when you run `bundler install` .
 
 
 #### <a name="jit">Q:</a> How can I use the ruby JIT?
