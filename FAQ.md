@@ -41,7 +41,7 @@ msys2:
 ridk install 1 3
 ```
 
-Rails needs a Javascript environment with Yarn to work. So you have to install [Node.js](https://nodejs.org/en/download/) and [Yarn](https://classic.yarnpkg.com/en/docs/install/#windows-stable) and let the installer add it to the PATH.
+Rails needs a Javascript environment with Yarn to work. So you have to install [Node.js](https://nodejs.org/en/download/) and [Yarn](https://classic.yarnpkg.com/en/docs/install/#windows-stable) and let the installer add them to the PATH.
 
 Then you should be able to successfully run rails-6.0 kind of:
 ```sh
