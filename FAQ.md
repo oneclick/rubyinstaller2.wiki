@@ -36,10 +36,7 @@ msys2:
 
 #### <a name="rails">Q:</a> Are there recommendations for working with rails?
 
-*A:* First of all you should make sure the MSYS2-DevKit is installed by running:
-```sh
-ridk install 1 3
-```
+*A:* First of all you should install [RubyInstaller with Devkit](https://rubyinstaller.org/downloads) and [Git](https://git-scm.com/download/win). Both should be added to the PATH (which is the default).
 
 Rails needs a Javascript environment with Yarn to work. So you have to install [Node.js](https://nodejs.org/en/download/) and [Yarn](https://classic.yarnpkg.com/en/docs/install/#windows-stable) and let the installer add them to the PATH.
 
