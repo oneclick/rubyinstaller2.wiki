@@ -138,7 +138,7 @@ This is easy (change `c:\Ruby\` to your own source path):
 1. Run the uninstaller `c:\Ruby\unins000.exe` in the directory you installed Ruby.
    This is safe, since it deletes only files, that have been created by the installer.
    Installed gems or MSYS2 packages are kept untouched.
-1. Move the remaining Ruby directory `c:\Ruby\` to the destination path.
+1. Move the remaining Ruby directory `c:\Ruby\` to your destination path by some file manager.
 1. Optionally: Download the latest patch level of the installed RubyInstaller version, while being over it.
 1. Reinstall Ruby per RubyInstaller.exe and choose the new directory as target path.
    A message windows pops up, which asks if it's OK to install into an existing directory - answer with "Yes"!
