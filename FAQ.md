@@ -7,6 +7,7 @@
 * [How do I perform a silent install with the RubyInstaller?](#user-content-silent-install)
 * [Can I automate the Ruby and MSYS2 installation?](#user-content-choco-install)
 * [What is recommended way to update a Ruby installation?](#user-content-update-install)
+* [How to move Ruby to another directory?](#user-content-move-ruby-directory)
 * [Can RubyInstaller2 be used without installation (e.g. from a USB stick)?](#user-content-portable-install)
 * [How does RubyInstaller-2.4+ handle SSL certificate authorities?](#user-content-ssl-ca-certs)
 
@@ -129,6 +130,19 @@ bundle install
 ```
 
 You can use [uru](https://bitbucket.org/jonforums/uru) or the bundled [ridk use tool](https://github.com/oneclick/rubyinstaller2/wiki/The-ridk-tool#ridk-use) to switch between different ruby versions.
+
+
+#### <a name="move-ruby-directory">Q:</a> How to move Ruby to another directory?
+
+This is easy (change `c:\Ruby\` to your own source path):
+1. Run the uninstaller `c:\Ruby\unins000.exe` in the directory you installed Ruby.
+   This is safe, since it deletes only files, that have been created by the installer.
+   Installed gems or MSYS2 packages are kept untouched.
+1. Move the remaining Ruby directory `c:\Ruby\` to the destination path.
+1. Optionally: Download the latest patch level of the installed RubyInstaller version, while being over it.
+1. Reinstall Ruby per RubyInstaller.exe and choose the new directory as target path.
+   A message windows pops up, which asks if it's OK to install into an existing directory - answer with "Yes"!
+1. Now everything (start menu, file associations, etc.) should works as if Ruby has been installed to the new directory from the beginning.
 
 
 #### <a name="portable-install">Q:</a> Can RubyInstaller2 be used without installation (e.g. from a USB stick)?
