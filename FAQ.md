@@ -101,7 +101,7 @@ c:\>rubyinstaller.exe /verysilent /dir="d:/rubyABC" /tasks="noassocfiles,nomodpa
 ```
 
 [Ruby+Devkit](https://rubyinstaller.org/2018/03/29/rubyinstaller-2.5.1-1-and-2.4.4-1-released.html) installs Ruby and MSYS2 with development packages within the destination path.
-However please note, that the MSYS2 installation must be completed by executing `<dest-path>/bin/ridk install 1` after the installer has finished.
+However please note, that an unattended MSYS2 installation must be completed by executing `<dest-path>/bin/ridk install 1` after the installer has finished.
 This for instance properly sets trusted GPG keys up, so that `pacman` can work.
 
 The `/components` parameter can control whether MSYS2 Devkit shall be installed for the Ruby+Devkit installer version.
