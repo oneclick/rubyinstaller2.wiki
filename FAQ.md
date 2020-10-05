@@ -105,7 +105,7 @@ However please note, that the MSYS2 installation must be completed by executing 
 This for instance properly sets trusted GPG keys up, so that `pacman` can work.
 
 The `/components` parameter can control whether MSYS2 Devkit shall be installed for the Ruby+Devkit installer version.
-The default is `/components=ruby,msys2`.
+The default is `/components=ruby,rdoc,msys2`.
 
 
 #### <a name="choco-install">Q:</a> Can I automate the Ruby and MSYS2 installation?
