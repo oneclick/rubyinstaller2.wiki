@@ -52,18 +52,18 @@ rails s
 ```
 and connect to http://localhost:3000/cats . Have fun!
 
-Most of the binary gems are updated for Ruby-2.6, but not necessary for Ruby-2.7. If you get errors kind of `LoadError: cannot load such file -- 2.7/<mygem>` or `gem requires Ruby version >= 2.3, < 2.7.dev`, try to update the gem and if this doesn't work, downgrade Ruby or open an issue in the related project to update the binary gem.
+Most of the binary gems are updated for Ruby-2.7, but not necessary for Ruby-3.0. If you get errors kind of `LoadError: cannot load such file -- 3.0/<mygem>` or `gem requires Ruby version >= 2.4, < 3.0.dev`, try to update the gem and if this doesn't work, downgrade Ruby or open an issue in the related project to update the binary gem.
 
 Alternatively it is often possible to use `gem install <mygem> --platform ruby` to force installation of the source gem. Unfortunately bundler provides an "one for all" switch only, which disables all binary gems and requires to manually install dependent pacman packages. So only if you want to build all packages from source use: `bundle config force_ruby_platform true`
 
 
 #### <a name="jit">Q:</a> How can I use the ruby JIT?
 
-*A:* Ruby-2.6 introduces a JIT compiler as an experimental feature.
+*A:* Ruby-2.6 introduced a JIT compiler as an experimental feature.
 It can be used with RubyInstaller, however it currently requires manual steps to work and in the end is so slow, that it is of no practical use.
 
 The manual steps are:
-1. [Download](https://rubyinstaller.org/downloads/) and install Ruby+Devkit version 2.6.*-x64.
+1. [Download](https://rubyinstaller.org/downloads/) and install Ruby+Devkit version 2.7.*-x64.
 2. Move the directory `msys64` from `<install-dir>/msys64` to `C:/msys64`.
    The target path is currently hardcoded into the ruby executable.
 3. Run `ridk enable` to set environment variables required for MSYS2.
