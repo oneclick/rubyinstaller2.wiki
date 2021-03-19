@@ -10,6 +10,7 @@
 * [How to move Ruby to another directory?](#user-content-move-ruby-directory)
 * [Can RubyInstaller2 be used without installation (e.g. from a USB stick)?](#user-content-portable-install)
 * [How does RubyInstaller-2.4+ handle SSL certificate authorities?](#user-content-ssl-ca-certs)
+* [How to verify PGP signature of download files?](#user-content-verify-signatures)
 
 ***
 #### <a name="ridk-install">Q:</a> What do the RubyInstaller-2.4+ install components do?
@@ -160,9 +161,20 @@ ridk enable
 
 One pitfall of older versions of rubygems was that they generated gem binstubs (like `bundle` or `rails` commands) with an absolute path. This is fixed in rubygems-3.0.0, so make sure to update rubygems per `gem update --system` before installing gems. See the [issue here](https://github.com/rubygems/rubygems/pull/2119).
 
+
 #### <a name="ssl-ca-certs">Q:</a> How does RubyInstaller-2.4+ handle SSL certificate authorities?
 
 We bundle a list of certificate authorities to every RubyInstaller release since version 2.4.1-1.
 It is updated with every new release to the latest CA list [distributed by the Mozilla foundation](https://wiki.mozilla.org/CA/Included_Certificates).
 See [the README-SSL](https://github.com/larskanis/rubyinstaller2/blob/master/resources/ssl/README-SSL.md) for further details.
 RubyInstaller releases before 2.4 don't bundle any certificates other than the internal certificates of rubygems.
+
+
+#### <a name="verify-signatures">Q:</a> How to verify PGP signature of download files?
+
+Download installer file (e.g. `rubyinstaller-3.0.0-1-x64.exe`) and signature file (e.g. `rubyinstaller-3.0.0-1-x64.exe.asc`) into a directory.
+Then run in that directory:
+```sh
+curl https://rubyinstaller.org/ci.ri2-package-signing-key.asc | gpg --import
+gpg --verify rubyinstaller-3.0.0-1-x64.exe.asc 
+```
