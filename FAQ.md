@@ -178,3 +178,9 @@ Then run in that directory:
 curl https://rubyinstaller.org/ci.ri2-package-signing-key.asc | gpg --import
 gpg --verify rubyinstaller-3.0.0-1-x64.exe.asc 
 ```
+If successful it should print a message like this:
+```
+gpg: Signature made Sun Dec 27 21:45:05 2020 CET
+gpg:                using RSA key A2A9BAD21B8D41522FE07214E11AE6CF30B77F3A
+gpg: Good signature from "ci.ri2 package signing key" [full]
+```
