@@ -27,15 +27,28 @@ See the following [answer on Stackoverflow](https://stackoverflow.com/questions/
 This sets a bunch of environment variables required to execute MSYS2 commands.
 It makes `sh`, `make`, `gcc`, etc. available to the running console.
 
+`ridk enable` allows to define the target environment to be enabled.
+This can be used to enable a cross build environment like ucrt64 on a mingw ruby like so
+```
+  ridk enable ucrt64
+```
+
+It's also possible to set it per `MSYSTEM` environment variable like:
+```
+  set MSYSTEM=mingw64
+  ridk enable
+```
+
 ### ridk exec <command>
 
 Execute the given `<command>` with MSYS2 environment variables set properly.
 ```sh
   ridk exec pacman -Ss hello-world
 ```
-
 Please note, that a maximum of 9 parameters is accepted only.
 That is due to restrictions of the cmd shell.
+
+This command also respects the `MSYSTEM` environment variable to enable a command from a different MSYS2 environment than the active ruby.
 
 ### ridk version
 
