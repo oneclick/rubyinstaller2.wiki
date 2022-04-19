@@ -33,12 +33,6 @@ This can be used to enable a cross build environment like ucrt64 on a mingw ruby
   ridk enable ucrt64
 ```
 
-It's also possible to set it per `MSYSTEM` environment variable like:
-```
-  set MSYSTEM=mingw64
-  ridk enable
-```
-
 ### ridk exec <command>
 
 Execute the given `<command>` with MSYS2 environment variables set properly.
@@ -47,8 +41,8 @@ Execute the given `<command>` with MSYS2 environment variables set properly.
 ```
 Please note, that a maximum of 9 parameters is accepted only.
 That is due to restrictions of the cmd shell.
+For commands with more than 9 parameters use `ridk enable` and run the desired command without `ridk exec` prefix subsequently.
 
-This command also respects the `MSYSTEM` environment variable to enable a command from a different MSYS2 environment than the active ruby.
 
 ### ridk version
 
