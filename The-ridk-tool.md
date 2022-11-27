@@ -60,7 +60,8 @@ All RubyInstaller versions down to 1.8.7 are supported.
 There are some sub-commands as shown by `ridk use help`:
 ```
 Usage:
-    ridk use [<option>]
+    ridk use [<option>] [--default] [--system-default]
+
 Option:
                   Start interactive version selection
     list          Search and list installed ruby versions
@@ -68,6 +69,9 @@ Option:
     <number>      Change the active ruby version by index
     /<regex>/     Change the active ruby version by regex
     help          Display this help and exit
+
+    --default         Store the active ruby version in the user or
+    --system-default  system environment variables permanently
 ```
 
 #### ridk use update
@@ -88,3 +92,9 @@ while this selects the corresponding x86 version:
 ```sh
 ridk use /25$/
 ```
+
+The change of the ruby version is effective to the running shell only.
+To make the change permanent `ridk use` can be invoked with the options `--default` or `--system-default`.
+`--default` enables the selected ruby version in the user environment variables.
+`--system-default` enables the selected ruby version in the system environment variables, which requires admin permissions.
+Setting user environment variables might not get effective, since user `PATH` is added *after* system `PATH`, so that the per-user setting doesn't get effective, if the ruby version is already set system wide.
