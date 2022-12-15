@@ -78,6 +78,8 @@ So far JIT on Windows doesn't use a minimized header file, which is the main rea
 
 *A:* The RubyInstaller currently uses [Inno Setup](http://www.jrsoftware.org/isinfo.php) which allows two levels of silent installation (__silent__ with just an install progress window, or __very silent__ without even an install progress window) to be selected using either the `/silent` or `/verysilent` command line options.
 
+The options `/currentuser` or `/allusers` must be used to suppress the selection dialog of per-user or machine wide scope. It controls whether the start menu entries, `/tasks` modifications and addition to "Add/Remove Programs" is done per current user or machine wide. Write permissions for the current user on the install directory are only enabled with `/currentuser` option.
+
 When performing silent installations, you often want to specify where to install the Ruby environment and which operations should be done. The [Inno Setup Help](http://www.jrsoftware.org/ishelp/index.php?topic=setupcmdline) provides the details of the possible command line options. The `/tasks` parameter can control additional actions of the installer:
 
 * `modpath` : Update your PATH environment variable to use the newly installed ruby. [default]
@@ -91,14 +93,14 @@ When performing silent installations, you often want to specify where to install
 
 An example shows how easy it is:
 ```sh
-# silent install to custom dir with default options
+# silent install to custom dir with default options, showing up a per-user/machine-wide selection dialog and a progress bar afterwards
 c:\>rubyinstaller.exe /silent /dir="e:/my_test_ruby"
 
-# very silent install to default dir with file associations but no PATH update
-c:\>rubyinstaller.exe /verysilent /tasks=assocfiles,nomodpath
+# very silent machine wide install to default dir with file associations but no PATH update
+c:\>rubyinstaller.exe /verysilent /allusers /tasks=assocfiles,nomodpath
 
-# very silent install to custom dir without file associations, PATH update and ridk install
-c:\>rubyinstaller.exe /verysilent /dir="d:/rubyABC" /tasks="noassocfiles,nomodpath,noridkinstall"
+# very silent install to custom dir without file associations, PATH update and ridk install and only for the current user
+c:\>rubyinstaller.exe /verysilent /currentuser /dir="d:/rubyABC" /tasks="noassocfiles,nomodpath,noridkinstall"
 ```
 
 [Ruby+Devkit](https://rubyinstaller.org/2018/03/29/rubyinstaller-2.5.1-1-and-2.4.4-1-released.html) installs Ruby and MSYS2 with development packages within the destination path.
