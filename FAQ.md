@@ -78,7 +78,7 @@ So far JIT on Windows doesn't use a minimized header file, which is the main rea
 
 *A:* The RubyInstaller currently uses [Inno Setup](http://www.jrsoftware.org/isinfo.php) which allows two levels of silent installation (__silent__ with just an install progress window, or __very silent__ without even an install progress window) to be selected using either the `/silent` or `/verysilent` command line options.
 
-The options `/currentuser` or `/allusers` must be used to suppress the selection dialog of per-user or machine wide scope. It controls whether the start menu entries, `/tasks` modifications and addition to "Add/Remove Programs" is done per current user or machine wide. Write permissions for the current user on the install directory are only enabled with `/currentuser` option.
+The options `/currentuser` or `/allusers` must be used to suppress the selection dialog of per-user or machine wide scope. It controls whether the start menu entries, `/tasks` modifications and addition to "Add/Remove Programs" is done per current user or machine wide. Write permissions on the install directory for the current user are only enabled with `/currentuser` option. All other ordinary users have read-only permissions.
 
 When performing silent installations, you often want to specify where to install the Ruby environment and which operations should be done. The [Inno Setup Help](http://www.jrsoftware.org/ishelp/index.php?topic=setupcmdline) provides the details of the possible command line options. The `/tasks` parameter can control additional actions of the installer:
 
