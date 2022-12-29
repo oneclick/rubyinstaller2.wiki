@@ -145,7 +145,7 @@ This is easy (change `c:\Ruby\` to your own source path):
 1. Optionally: Download the latest patch level of the installed RubyInstaller version, while being over it.
 1. Reinstall Ruby per RubyInstaller.exe and choose the new directory as target path.
    A message windows pops up, which asks if it's OK to install into an existing directory - answer with "Yes"!
-1. Now everything (start menu, file associations, etc.) should works as if Ruby has been installed to the new directory from the beginning.
+1. Now everything (start menu, file associations, etc.) should work as if Ruby has been installed to the new directory from the beginning.
 
 
 #### <a name="portable-install">Q:</a> Can RubyInstaller2 be used without installation (e.g. from a USB stick)?
