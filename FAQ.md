@@ -16,9 +16,11 @@
 ***
 #### <a name="install-mode">Q:</a> Which install mode should I use?
 
-*A:* There are essentially 3 install modes:
+*A:* Recent RubyInstaller's show an selection dialog at the very first stage:
+
 ![installer_all_users](https://user-images.githubusercontent.com/176234/210003492-80d2ef31-b370-49b2-8498-07a207b4fdf2.png)
 
+This allows the selection of the following two installation modes:
 
 * **Single user install into `C:/Ruby32-x64` or similar.**
   This is the default and recommended way to install Ruby on Windows.
@@ -28,8 +30,11 @@
   Ordinary users can use a common ruby installation, but don't have write permissions to the ruby directory.
   Gems can either be installed centrally by an administrator or are automatically redirected to a private per-user folder, if the user has no write access to the central directory.
   It's also possible to grant write access to a particular group of users, so that they can install gems in the common location (in addition to administrators).
+
+There is also a third possible option:
+
 * **Per-user install into `C:/Users/<Username>/Ruby32-x64` or similar.**
-  This is the same installation procedure as the first one, but the base directory is changed to be inside the private user folder.
+  This is the same installation procedure as the first one, but the base directory in the next steps is changed to be inside the private user folder.
   In this case the ruby installation is completely private and not visible to other users.
 
 See also below, how the install mode can be set in a [silent installation](https://github.com/oneclick/rubyinstaller2/wiki/FAQ#user-content-silent-install).
