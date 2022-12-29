@@ -1,5 +1,6 @@
 ## FAQs
 
+* [Which install mode should I use?](#user-content-install-mode)
 * [What do the RubyInstaller-2.4+ install components do?](#user-content-ridk-install)
 * [Can I share one Devkit for multiple Ruby versions?](#user-content-shared-devkit)
 * [Are there recommendations for working with rails?](#user-content-rails)
@@ -13,6 +14,23 @@
 * [How to verify PGP signature of download files?](#user-content-verify-signatures)
 
 ***
+#### <a name="install-mode">Q:</a> Which install mode should I use?
+
+*A:* There are essentially 3 install modes:
+
+* **Single user install into `C:/Ruby32-x64` or similar.**
+  This is the default and recommended way to install Ruby on Windows.
+  The installing user and administrators have write access to the ruby directory.
+  Other users have read access only.
+* **All-users install into `C:/Ruby32-x64` or similar.**
+  Ordinary users can use a common ruby installation, but don't have write permissions to the ruby directory.
+  Gems can either be installed centrally by an administrator or are automatically redirected to a private per-user folder, when the user has no write access to the central directory.
+  It's also possible to grant write access to a particular group of users, so that they can install gems in the common location.
+* **Per-user install into `C:/Users/<Username>/Ruby32-x64` or similar.**
+  This is the same installation procedure as the first one, but the base directory is changed to be inside the private user folder.
+  In this case the ruby installation is completely private and not visible to other users.
+
+
 #### <a name="ridk-install">Q:</a> What do the RubyInstaller-2.4+ install components do?
 
 *A:* See the corresponding [stackoverflow question](https://stackoverflow.com/questions/44229081/what-do-these-rubyinstaller-2-4-components-do).
