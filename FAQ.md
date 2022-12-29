@@ -24,7 +24,7 @@
   Other users have read access only.
 * **All-users install into `C:/Ruby32-x64` or similar.**
   Ordinary users can use a common ruby installation, but don't have write permissions to the ruby directory.
-  Gems can either be installed centrally by an administrator or are automatically redirected to a private per-user folder, when the user has no write access to the central directory.
+  Gems can either be installed centrally by an administrator or are automatically redirected to a private per-user folder, if the user has no write access to the central directory.
   It's also possible to grant write access to a particular group of users, so that they can install gems in the common location.
 * **Per-user install into `C:/Users/<Username>/Ruby32-x64` or similar.**
   This is the same installation procedure as the first one, but the base directory is changed to be inside the private user folder.
