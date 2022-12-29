@@ -18,6 +18,7 @@
 
 *A:* There are essentially 3 install modes:
 
+
 * **Single user install into `C:/Ruby32-x64` or similar.**
   This is the default and recommended way to install Ruby on Windows.
   The installing user and administrators have write access to the ruby directory.
@@ -30,6 +31,7 @@
   This is the same installation procedure as the first one, but the base directory is changed to be inside the private user folder.
   In this case the ruby installation is completely private and not visible to other users.
 
+See also below, how the install mode can be set in a [silent installation](https://github.com/oneclick/rubyinstaller2/wiki/FAQ#user-content-silent-install).
 
 #### <a name="ridk-install">Q:</a> What do the RubyInstaller-2.4+ install components do?
 
