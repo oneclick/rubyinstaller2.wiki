@@ -17,6 +17,7 @@
 #### <a name="install-mode">Q:</a> Which install mode should I use?
 
 *A:* There are essentially 3 install modes:
+![installer_all_users](https://user-images.githubusercontent.com/176234/210003492-80d2ef31-b370-49b2-8498-07a207b4fdf2.png)
 
 
 * **Single user install into `C:/Ruby32-x64` or similar.**
