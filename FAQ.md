@@ -23,19 +23,21 @@
 This allows the selection of the following two installation modes:
 
 * **Single user install into `C:/Ruby32-x64` or similar.**
-  This is the default and recommended way to install Ruby on Windows.
-  The installing user and administrators have write access to the ruby directory.
-  Other users have read access only.
+  * This is the default and the recommended way to install Ruby on Windows.
+  * The installing user (and administrators) has write access to the ruby directory.
+    Other users have read access only.
+    It is the best option for the common use case of only one user on the computer.
 * **All-users install into `C:/Ruby32-x64` or similar.**
-  Ordinary users can use a common ruby installation, but don't have write permissions to the ruby directory.
-  Gems can either be installed centrally by an administrator or are automatically redirected to a private per-user folder, if the user has no write access to the central directory.
-  It's also possible to grant write access to a particular group of users, so that they can install gems in the common location (in addition to administrators).
+  * This allows a single ruby installation to be used by multiple users.
+  * Ordinary users can use a common ruby installation, but don't have write permissions to the ruby directory.
+    Gems can either be installed centrally by an administrator or are automatically redirected to a private per-user folder, if the user has no write access to the central directory.
+    It's also possible to grant write access to a particular group of users, so that they can install gems in the common location (in addition to administrators).
 
 There is also a third possible option:
 
-* **Per-user install into `C:/Users/<Username>/Ruby32-x64` or similar.**
-  This is the same installation procedure as the first one, but the base directory in the next steps is changed to be inside the private user folder.
-  In this case the ruby installation is completely private and not visible to other users.
+* **Single user install into `C:/Users/<Username>/Ruby32-x64` or similar.**
+  * This is the same installation procedure as the first one, but the base directory in the following installer steps can be changed to be inside the private user folder.
+  * In this case the ruby installation is completely private and not visible to other users.
 
 See also below, how the install mode can be set in a [silent installation](https://github.com/oneclick/rubyinstaller2/wiki/FAQ#user-content-silent-install).
 
