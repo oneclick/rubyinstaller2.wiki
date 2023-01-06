@@ -30,8 +30,8 @@ This allows the selection of the following two installation modes:
 * **All-users install into `C:/Ruby32-x64` or similar.**
   * This allows a single ruby installation to be used by multiple users.
   * Ordinary users can use a common ruby installation, but don't have write permissions to the ruby directory.
-    Gems can either be installed centrally by an administrator or are automatically redirected to a private per-user folder, if the user has no write access to the central directory.
-  * It's also possible to manually grant write access to a particular group of users, so that they can install gems in the common location (in addition to administrators).
+    Gems can either be installed centrally by an administrator or are automatically redirected to a private per-user folder, if the user has no write access to the central directory. However it is not possible for an ordinary user to install new `pacman` packages.
+  * It's also possible to manually grant write access to a particular group of users, so that they can install gems and `pacman` packages in the common location (in addition to administrators).
 
 There is also a third possible option:
 
