@@ -46,7 +46,7 @@ osslsigncode sign \
 
 The PKCS#11 library `sc30pkcs11-3.0.6.68-MS.so` is not available as a separate download, but it's part of the [proCertumCardManager](https://support.certum.eu/en/cert-offer-card-manager/).
 It is free to download and installs into `/opt/proCertumCardManager`.
-It also needs the pcsc packages and reader driver of the `apt install` command above.
+It also needs the PCSC packages and reader driver of the `apt install` command above.
 The full signing command is [here](https://github.com/oneclick/rubyinstaller.org-website/blob/984403ddb5ef0386c4be03e2e30a79688dbfb882/Rakefile#L174).
 
 The certificate pem file can be downloaded from the Certum web site after issuance and can inspected by the openssl command:
