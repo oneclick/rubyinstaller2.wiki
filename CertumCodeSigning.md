@@ -46,7 +46,6 @@ osslsigncode sign \
 
 The PKCS#11 library `sc30pkcs11-3.0.6.68-MS.so` is not available as a separate download, but it's part of the [proCertumCardManager](https://support.certum.eu/en/cert-offer-card-manager/).
 It is free to download and installs into `/opt/proCertumCardManager`.
-
 The full signing command is [here](https://github.com/oneclick/rubyinstaller.org-website/blob/984403ddb5ef0386c4be03e2e30a79688dbfb882/Rakefile#L174).
 
 The certificate pem file can be downloaded from the Certum web site after issuance and can inspected by the openssl command:
@@ -92,5 +91,5 @@ Modulus: 928de2c7fe41eadf...3b4e3406168df055
 ID: 739d150ea2185d25c2f7bcd34cc8b733126686cb
 Modulus: 962894b2eb2010c0...0b53fbbd67c0bfe5
 ```
-You see "Key 3" is the right key for the above certificate, so that it's ID has to be used for the `osslsigncode` command.
+You see "Key 3" is the right key for the above certificate, so that its ID has to be used for the `osslsigncode` command.
 In any case `osslsigncode verify` should be used to check the signature afterwards, as done in the `Rakefile`.
