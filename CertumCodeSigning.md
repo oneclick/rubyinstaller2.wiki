@@ -36,7 +36,7 @@ osslsigncode sign \
   -pkcs11engine /usr/lib/x86_64-linux-gnu/engines-3/libpkcs11.so \
   -pkcs11module /opt/proCertumCardManager/sc30pkcs11-3.0.6.68-MS.so \
   -certs <my-certificate>.pem \
-  -key <key id on the smart card> \
+  -key <key ID on the smart card> \
   -pass <smart card password> \
   -h sha256 \
   -t http://time.certum.pl/ \
