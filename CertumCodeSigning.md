@@ -74,7 +74,7 @@ Certificate:
 ```
 
 There's also a small helper in the [Rakefile](https://github.com/oneclick/rubyinstaller.org-website/blob/984403ddb5ef0386c4be03e2e30a79688dbfb882/Rakefile#L273), which prints the Key IDs on the smart card and the modulus.
-This is helpful to select the correct key to the certificate to be used.
+This is helpful to select the correct key corresponding to the certificate to be used.
 The output looks like so:
 
 ```sh
