@@ -78,7 +78,7 @@ This is helpful to select the correct key to the certificate to be used.
 The output looks like so:
 
 ```sh
-rake signtool:list-keys  # List keys from PKCS11 signature stick
+$ rake signtool:list-keys  # List keys from PKCS11 signature stick
 ========== Key 0 ==========
 ID: ee96a6ada894a9ab64e47b7fec23a985c6d68d5b
 Modulus: 9b96a45f661127ee...c7fa3bbdca53b591
