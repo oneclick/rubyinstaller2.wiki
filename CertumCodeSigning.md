@@ -3,7 +3,7 @@ It is issued for "Open Source Developer, Lars Kanis".
 The certificate authority used is [Certum](https://www.certum.eu/en/contact/).
 They provide a set of card reader and cryptographic smart card for 85€ and an annually certificate for €30.
 These are reduced prices for Open Source Developers.
-The smart card contains a private key and the certificate can be downloaded after issuing.
+The smart card stores the private key and the certificate can be downloaded after issuing.
 All issuing the certificate and signing the RubyInstaller executables is currently done on Ubuntu.
 
 Key generation and certificate issuance
