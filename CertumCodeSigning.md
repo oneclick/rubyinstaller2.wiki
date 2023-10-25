@@ -26,8 +26,9 @@ If everything works well, the web application can generate a RSA-4096 bit key on
 
 Signing the executables
 -----------------------
-The RubyInstaller executables are currently signed in the [rubyinstaller.org-website](https://github.com/oneclick/rubyinstaller.org-website) project. It makes use of https://github.com/larskanis/osslsigncode and the PKCS#11 library file provided by Certum.
-The command looks like so:
+The RubyInstaller executables are currently signed in the [rubyinstaller.org-website](https://github.com/oneclick/rubyinstaller.org-website) project.
+It makes use of https://github.com/larskanis/osslsigncode and the PKCS#11 library file provided by Certum.
+After installing necessary dependencies as described in the project and `make install`, the command looks like so:
 
 ```sh
 osslsigncode sign \
