@@ -28,7 +28,7 @@ Signing the executables
 -----------------------
 The RubyInstaller executables are currently signed in the [rubyinstaller.org-website](https://github.com/oneclick/rubyinstaller.org-website) project.
 It makes use of https://github.com/larskanis/osslsigncode and the PKCS#11 library file provided by Certum.
-After installing necessary dependencies as described in the project and `make install`, the command looks like so:
+After installing necessary dependencies as described in the [project README](https://github.com/larskanis/osslsigncode/blob/master/README) and `make install`, the command looks like so:
 
 ```sh
 osslsigncode sign \
