@@ -6,6 +6,9 @@ These are reduced prices for Open Source Developers.
 The smart card contains a private key and the certificate can be downloaded after issuing.
 All issuing the certificate and signing the RubyInstaller executables is currently done on Ubuntu.
 
+Key generation and certificate issuance
+---------------------------------------
+
 The activation process of the ordered certificate is done with the help of a java applet that acts as a proxy from the web application to the smard card.
 It requires OpenJDK-8, PCSC and the smartcard reader driver to work properly.
 So on Ubuntu the following packages are necessary. Since `icedtea-netx` defaults to OpenJDK-17, the java default version has to be changed:
@@ -21,4 +24,8 @@ javaws ~/Downloads/CertumCryptoAgent_en.jnlp
 ```
 If everything works well, the web application can generate a RSA-4096 bit key on the smart card and start the certificate issuing process.
 
+Signing the executables
+-----------------------
 
+
+https://support.certum.eu/en/cert-offer-card-manager/
