@@ -9,7 +9,7 @@ Issuing the certificate and signing the RubyInstaller executables is currently d
 Key generation and certificate issuance
 ---------------------------------------
 
-The activation process of the ordered certificate is done with the help of a java applet that acts as a proxy from the web application to the smard card.
+The activation process of the ordered certificate is done with the help of a java applet that acts as a proxy from the [Certum web application](https://cservices.certum.pl/muc-customer/CustomerOrderDetailList.seam) to the smard card.
 It requires OpenJDK-8, PCSC and the smartcard reader driver to work properly.
 So on Ubuntu the following packages are necessary. Since `icedtea-netx` defaults to OpenJDK-17, the java default version has to be changed:
 ```sh
