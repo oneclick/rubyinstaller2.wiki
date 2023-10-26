@@ -1,4 +1,4 @@
-RubyInstaller executables are signed by a Microsoft trusted certificate.
+RubyInstaller Windows executables are signed by a Microsoft trusted certificate.
 It is issued for "Open Source Developer, Lars Kanis".
 The certificate authority used is [Certum](https://www.certum.eu/en/contact/).
 They provide a set of card reader and cryptographic smart card for 85€ and an annually certificate for €30.
