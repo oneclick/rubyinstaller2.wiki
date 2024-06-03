@@ -216,3 +216,8 @@ gpg: Signature made Sun Dec 27 21:45:05 2020 CET
 gpg:                using RSA key A2A9BAD21B8D41522FE07214E11AE6CF30B77F3A
 gpg: Good signature from "ci.ri2 package signing key" [full]
 ```
+or like this:
+```
+gpg:                using RSA key B5FF9149F95A59BFBCFDAF0543B526B8AAE32BA7
+gpg: Good signature from "Lars Kanis <lars@greiz-reinsdorf.de>" [unknown]
+```
