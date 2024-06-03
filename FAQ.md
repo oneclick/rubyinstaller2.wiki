@@ -203,12 +203,14 @@ RubyInstaller releases before 2.4 don't bundle any certificates other than the i
 
 #### <a name="verify-signatures">Q:</a> How to verify PGP signature of download files?
 
-[Download installer file](https://rubyinstaller.org/downloads/) (e.g. `rubyinstaller-3.0.0-1-x64.exe`) and signature file (e.g. `rubyinstaller-3.0.0-1-x64.exe.asc`) into a directory.
+[Download installer file](https://rubyinstaller.org/downloads/) (e.g. `rubyinstaller-3.0.0-1-x64.exe`) and signature file (e.g. `rubyinstaller-3.0.0-1-x64.exe.asc`) into the users download directory.
 The download link of the signature file gets visible after a click on the hamburger menu right hand of the installer link.
-Then run in that directory:
+Then go into a MSYS2 shell (or some other GPG installation) and run the following commands:
 ```sh
-curl https://rubyinstaller.org/ci.ri2-package-signing-key.asc | gpg --import
-gpg --verify rubyinstaller-3.0.0-1-x64.exe.asc 
+$ ridk exec sh -l
+$ cd c:/Users/$USER/Downloads
+$ curl https://rubyinstaller.org/ci.ri2-package-signing-key.asc | gpg --import
+$ gpg --verify rubyinstaller-3.0.0-1-x64.exe.asc 
 ```
 If successful it should print a message like this:
 ```
