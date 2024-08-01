@@ -97,7 +97,7 @@ sh "ruby", "program.rb", somearg                        # in a Rakefile
 
 Appveyor is a popular cloud based CI provider for the Windows OS.
 They provide pre-installed RubyInstaller versions from 1.9 to 3.0 as both 32-bit and 64-bit flavours installed into [these directories](https://www.appveyor.com/docs/build-environment/#ruby).
-They can be selected through the test matrix by setting the PATH environment variable like in [this example](https://github.com/larskanis/libusb/blob/master/appveyor.yml).
+They can be selected through the test matrix by setting the PATH environment variable like in [this example](https://github.com/larskanis/libusb/blob/master/.appveyor.yml).
 
 In addition it's possible to run tests on the [latest ruby-head version](https://github.com/oneclick/rubyinstaller2/releases/tag/rubyinstaller-head).
 It is not pre-installed by Appveyor, but can be downloaded and installed easily.
