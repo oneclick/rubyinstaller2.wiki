@@ -69,9 +69,16 @@ msys2:
 
 *A:* First of all you should install [RubyInstaller with Devkit](https://rubyinstaller.org/downloads) and [Git](https://git-scm.com/download/win). Both should be added to the PATH (which is the default).
 
-Rails needs a Javascript environment with Yarn to work. So you have to install [Node.js](https://nodejs.org/en/download/) and [Yarn](https://classic.yarnpkg.com/en/docs/install/#windows-stable) and let the installer add them to the PATH.
+Rails needs a Javascript environment with Yarn to work. The easiest option is to install nodejs and yarn provided by MSYS2 like so:
 
-Then you should be able to successfully run rails-6.0 kind of:
+```sh
+ridk exec pacman -S %MINGW_PACKAGE_PREFIX%-yarn
+```
+
+Rails will use it automatically.
+Alternaively official [Node.js](https://nodejs.org/en/download/) and [Yarn](https://classic.yarnpkg.com/en/docs/install/#windows-stable) installers for Windows can be used. The installers can add them to the PATH, which is necessary for rails.
+
+Then you should be able to successfully run rails-8.0 kind of:
 ```sh
 gem install rails
 rails new myapp
@@ -82,7 +89,7 @@ rails s
 ```
 and connect to http://localhost:3000/cats . Have fun!
 
-Most of the binary gems are updated for Ruby-2.7, but not necessary for Ruby-3.0. If you get errors kind of `LoadError: cannot load such file -- 3.0/<mygem>` or `gem requires Ruby version >= 2.4, < 3.0.dev`, try to update the gem and if this doesn't work, downgrade Ruby or open an issue in the related project to update the binary gem.
+Most of the binary gems are updated for Ruby-3.3, but not necessary for Ruby-3.4. If you get errors kind of `LoadError: cannot load such file -- 3.4/<mygem>` or `gem requires Ruby version >= 2.7, < 3.4.dev`, try to update the gem and if this doesn't work, downgrade Ruby or open an issue in the related project to update the binary gem.
 
 Alternatively it is often possible to use `gem install <mygem> --platform ruby` to force installation of the source gem. Unfortunately bundler provides an "one for all" switch only, which disables all binary gems and requires to manually install dependent pacman packages. So only if you want to build all packages from source use: `bundle config force_ruby_platform true`
 
