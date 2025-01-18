@@ -96,18 +96,11 @@ Alternatively it is often possible to use `gem install <mygem> --platform ruby` 
 
 #### <a name="jit">Q:</a> How can I use the ruby JIT?
 
-*A:* Ruby-2.6 introduced a JIT compiler as an experimental feature.
-It can be used with RubyInstaller, however it currently requires manual steps to work and in the end is so slow, that it is of no practical use.
+*A:* Ruby-2.6 introduced the MJIT compiler as an experimental feature.
+Later versions moved to YJIT and RJIT.
 
-The manual steps are:
-1. [Download](https://rubyinstaller.org/downloads/) and install Ruby+Devkit version 2.7.*-x64.
-2. Move the directory `msys64` from `<install-dir>/msys64` to `C:/msys64`.
-   The target path is currently hardcoded into the ruby executable.
-3. Run `ridk enable` to set environment variables required for MSYS2.
-4. Run ruby with `--jit` option and verify that JIT is working by `--jit-verbose=1`.
-
-The manual steps will become unnecessary in a future release, when ruby's JIT is more mature.
-So far JIT on Windows doesn't use a minimized header file, which is the main reason for that JIT compilation is around 100 times slower than on other operation systems.
+Only the MJIT compiler was usable on Windows, but did not provide any performance advantage.
+Neither RJIT not YJIT work on Windows, so far.
 
 
 #### <a name="silent-install">Q:</a> How do I perform a silent/unattended install with the RubyInstaller?
@@ -146,6 +139,13 @@ This for instance properly sets trusted GPG keys up, so that `pacman` can work.
 The `/components` parameter can control whether MSYS2 Devkit shall be installed for the Ruby+Devkit installer version.
 The default is `/components=ruby,rdoc,msys2`.
 
+Uninstallation can be done with the executable `<ruby>\unins???.exe` in the ruby install dir like `c:\Ruby\unins000.exe`.
+This executable has the following parameters:
+
+* `/SILENT`, `/VERYSILENT`  - same as the installer executable
+* `/allfiles=yes` Remove ruby install files, MSYS2 and all installed gems (this is the default).
+* `/allfiles=no` Remove only ruby install files, but keep MSYS2 and installed gems.
+
 
 #### <a name="choco-install">Q:</a> Can I automate the Ruby and MSYS2 installation?
 
@@ -174,7 +174,7 @@ You can use [uru](https://bitbucket.org/jonforums/uru) or the bundled [ridk use 
 #### <a name="move-ruby-directory">Q:</a> How to move Ruby to another directory?
 
 This is easy (change `c:\Ruby\` to your own source path):
-1. Run the uninstaller `c:\Ruby\unins000.exe` in the directory you installed Ruby.
+1. Run the uninstaller `c:\Ruby\unins000.exe` with option `/allfiles=no` in the directory you installed Ruby.
    This is safe, since it deletes only files, that have been created by the installer.
    Installed gems or MSYS2 packages are kept untouched.
 1. Move the remaining Ruby directory `c:\Ruby\` to your destination path by some file manager.
