@@ -117,8 +117,6 @@ When performing silent installations, you often want to specify where to install
 * `noassocfiles` : Don't associate .RB/.RBW files.
 * `ridkinstall` : Run `ridk install` for MSYS2 installation subsequent to the installer. [default]
 * `noridkinstall` : Don't run `ridk install`. [default if started with `/silent` or `/verysilent`]
-* `defaultutf8` : Set environment variable `RUBYOPT=-Eutf-8`.
-* `nodefaultutf8` : Don't set the `RUBYOPT` environment variable [default].
 
 An example shows how easy it is:
 ```sh
