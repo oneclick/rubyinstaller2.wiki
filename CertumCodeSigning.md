@@ -12,7 +12,7 @@ Key generation and certificate issuance
 The activation process of the ordered certificate is done with the help of a native QT app, which is started with a command line parameter starting with `certumkoalaservice://...`.
 Unfortunately firefox doesn't execute the CertumSignService per applink properly on Linux.
 But the [applink extension](https://addons.mozilla.org/en-US/firefox/addon/applinks/) can be used to get the full parameter.
-The app can then started link so:
+The app can then manually started link so:
 ```sh
   /opt/CertumSignService/CertumSignService_start certumkoalaservice://...
 ```
