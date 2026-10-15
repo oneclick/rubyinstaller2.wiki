@@ -9,20 +9,17 @@ Issuing the certificate and signing the RubyInstaller executables is currently d
 Key generation and certificate issuance
 ---------------------------------------
 
-The activation process of the ordered certificate is done with the help of a java applet that acts as a proxy from the [Certum web application](https://cservices.certum.pl/muc-customer/CustomerOrderDetailList.seam) to the smard card.
-It requires OpenJDK-8, PCSC and the smartcard reader driver to work properly.
-So on Ubuntu the following packages are necessary. Since `icedtea-netx` defaults to OpenJDK-17, the java default version has to be changed:
+The activation process of the ordered certificate is done with the help of a native QT app, which is started with a command line parameter starting with `certumkoalaservice://...`.
+Unfortunately firefox doesn't execute the CertumSignService per applink properly on Linux.
+But the [applink extension](https://addons.mozilla.org/en-US/firefox/addon/applinks/) can be used to get the full parameter.
+The app can then started link so:
 ```sh
-sudo apt install openjdk-8-jdk icedtea-netx libpcsclite-dev pcscd libacsccid1
-sudo rm /usr/lib/jvm/default-java
-sudo ln -sf /usr/lib/jvm/java-8-openjdk-amd64 /usr/lib/jvm/default-java
+  /opt/CertumSignService/CertumSignService_start certumkoalaservice://...
 ```
 
-Then the java applet can be started on the Certum certificate activation web page or with the downloaded applet manifest like so:
-```sh
-javaws ~/Downloads/CertumCryptoAgent_en.jnlp 
-```
+Then the button "Generate key" connects to the service app and a small window pops up and shows the progress of the key generation on the smart card.
 If everything works well, the web application can generate a RSA-4096 bit key on the smart card and start the certificate issuing process.
+The CertumSignService app also works on ARM64 per FEX when pcsc client libraries are installed in FEX.
 
 Signing the executables
 -----------------------
