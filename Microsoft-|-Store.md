@@ -22,5 +22,5 @@ If the store installation fails with an exit code between 1 and 8, they can be c
 Ruby can be uninstalled through the system settings, at Apps => Installed apps (or "Apps & features").
 On the command line it works like so:
 ```
-winget uninstall "Ruby 4.0.1-1-x64"
+winget uninstall "Ruby 4.0"
 ```
